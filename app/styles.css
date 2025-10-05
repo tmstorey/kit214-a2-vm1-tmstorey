@@ -1,0 +1,136 @@
+
+/* Base styles */
+
+:root {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+body {
+  margin: 0;
+  background-color: #f8f8f8;
+}
+
+a {
+  color: currentColor;
+  text-decoration: none;
+}
+/* Structural */
+/* Credit: Heydon Pickering & Andy Bell, https://every-layout.dev/ */
+
+* {
+  box-sizing: border-box;
+  max-inline-size: 60ch;
+}
+
+html,
+body,
+div,
+header,
+nav,
+main,
+section,
+hgroup,
+footer {
+  max-inline-size: none;
+}
+
+
+.stack {
+  --space: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.stack > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.stack > * + * {
+  margin-top: var(--space, 1.5rem);
+}
+
+.stack.small > * + * {
+  margin-top: var(--space, 0.5rem);
+}
+
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap, 1rem);
+}
+
+.cluster.space-between {
+  justify-content: space-between;
+}
+
+
+.center {
+  box-sizing: content-box;
+  max-inline-size: 60ch;
+  margin-inline: auto;
+  padding-inline: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.icon {
+  height: 0.8em;
+  width: 0.8em;
+  height: 1.1cap;
+  width: 1.1cap;
+  stroke: currentColor;
+  stroke-width: 0.2rem;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  fill: none;
+}
+
+.icon.large {
+  height: 1.2em;
+  width: 1.2em;
+  height: 1.6cap;
+  width: 1.6cap;
+}
+
+
+.imposter {
+  position: var(--positioning, fixed);
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  overflow: auto;
+  --margin: 2rem;
+  max-inline-size: calc(100% - (var(--margin) * 2));
+  max-block-size: calc(100% - (var(--margin) * 2));
+}
+
+
+header {
+  align-items: center;
+  background-color: rebeccapurple;
+  color: white;
+  padding-inline: 1rem;
+  margin-block-end: 1rem;
+}
+
+h1 {
+  font-size: 1.4rem;
+}
+
+
+a:has(.icon.large) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4em;
+}
+
