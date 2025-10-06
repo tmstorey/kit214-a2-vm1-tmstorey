@@ -124,7 +124,6 @@ header {
   background-color: rebeccapurple;
   color: white;
   padding-inline: 1rem;
-  margin-block-end: 1rem;
 }
 
 h1 {
@@ -139,6 +138,16 @@ h2 {
 
 [role="doc-subtitle"] {
   font-size: 0.9rem;
+}
+
+.emoji {
+  font-family: "Noto Emoji", sans-serif;
+  font-weight: 400;
+}
+
+.emoji.large {
+  font-size: 1.3em;
+  font-size: 1.8cap;
 }
 
 

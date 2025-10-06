@@ -8,6 +8,36 @@ async function info(baseUrl) {
 info("https://utasbot.dev/kit214/vm3");
 
 
+class Dialog extends HTMLElement {
+  static observedAttributes = [];
+
+  constructor() {
+    super();
+  }
+
+  connectedCallback() {
+    this.render();
+  }
+
+  attributeChangedCallback(name, oldValue, newValue) {
+    this.render();
+  }
+
+  render() {
+    const template = document.getElementById("app-dialog").content;
+    let node = template.cloneNode(true);
+    if (this.shadowRoot) {
+      this.shadowRoot.innerHTML = "";
+    } else {
+      this.attachShadow({ mode: "open" });
+    }
+    this.shadowRoot.appendChild(node);
+  }
+}
+
+customElements.define("app-dialog", Dialog);
+
+
 class ListItem extends HTMLElement {
   static observedAttributes = [];
 
@@ -88,7 +118,15 @@ class Button extends HTMLElement {
     let node = template.cloneNode(true);
     let icon = this.getAttribute("icon");
     if (icon) {
-      node.querySelector("use").setAttribute("xlink:href","bytesize-symbols.min.svg#i-"+icon);
+      if (/^[a-z\-]*$/.test(icon)) {
+        node.querySelector("use").setAttribute("xlink:href","bytesize-symbols.min.svg#i-"+icon);
+      } else {
+        node.querySelector("svg").remove();
+        let span = document.createElement("span");
+        span.setAttribute("class", "emoji large");
+        span.innerHTML = icon;
+        node.querySelector('[name="icon"]').prepend(span);
+      }
     } else {
       node.querySelector("svg").remove();
     }
@@ -104,4 +142,4 @@ class Button extends HTMLElement {
 customElements.define("app-button", Button);
 
 let node = document.getElementById("server-page").content.cloneNode(true);
-document.body.appendChild(node);
+document.querySelector("main").appendChild(node);

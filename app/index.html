@@ -6,14 +6,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300..400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Emoji&text=🔅☕&display=swap" rel="stylesheet">
     <link href="styles.css" rel="stylesheet">
     <link rel="icon" href="favicon.ico">
     <title>KIT214 Games by tmstorey</title>
   </head>
   <body>
+    <main>
+    </main>
     <template id="server-page">
       <app-header>
         <h1>KIT214 Games by tmstorey</h1>
+        <app-button slot="buttons" icon="moon">Night mode</app-button>
         <app-button slot="buttons" icon="reload">Reload</app-button>
         <app-button slot="buttons" icon="unlock">API key</app-button>
       </app-header>
@@ -46,6 +50,21 @@
         </slot>
         <slot><span>Button</span></slot>
       </a>
+    </template>
+    <template id="app-dialog">
+      <link href="styles.css" rel="stylesheet">
+      <dialog closedby="any">
+        <h2><slot name="title">Heading</slot></h2>
+        <form>
+          <slot name="fields"></slot>
+          <div class="cluster">
+            <slot name="buttons">
+              <a href="#" class="button">Cancel</a>
+              <input type="submit" class="button" value="Save">
+            </slot>
+          </div>
+        </form>
+      </dialog>
     </template>
     <template id="app-header">
       <link href="styles.css" rel="stylesheet">
