@@ -11,16 +11,34 @@
     <title>KIT214 Games by tmstorey</title>
   </head>
   <body>
-    <header class="cluster space-between">
+    <app-header>
       <h1>KIT214 Games by tmstorey</h1>
-      <div class="cluster">
-        <a href="#"><svg class="icon large"><use xlink:href="bytesize-symbols.min.svg#i-reload"></use></svg>Reload</a>
-        <a href="#"><svg class="icon large"><use xlink:href="bytesize-symbols.min.svg#i-unlock"></use></svg>API key</a>
-      </div>
-    </header>
+      <app-button slot="buttons" icon="reload">Reload</app-button>
+      <app-button slot="buttons" icon="unlock">API key</app-button>
+    </app-header>
     <div class="stack center">
       <p>Hello World!</p>
     </div>
-    <script src="app.js"></script>
+    <template id="app-button">
+      <link href="styles.css" rel="stylesheet">
+      <a href="#" class="button">
+        <slot name="icon">
+          <svg class="icon large">
+            <use xlink:href="bytesize-symbols.min.svg#i-link"></use>
+          </svg>
+        </slot>
+        <slot><span>Button</span></slot>
+      </a>
+    </template>
+    <template id="app-header">
+      <link href="styles.css" rel="stylesheet">
+      <header class="cluster space-between">
+        <h1><slot>Header</slot></h1>
+        <div class="cluster">
+          <slot name="buttons"></slot>
+        </div>
+      </header>
+    </template>
+    <script src="app.js" defer></script>
   </body>
 </html>

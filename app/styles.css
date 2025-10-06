@@ -9,15 +9,12 @@
   font-variation-settings: "wdth" 100;
 }
 
-body {
-  margin: 0;
-  background-color: #f8f8f8;
-}
-
 a {
   color: currentColor;
   text-decoration: none;
 }
+
+
 /* Structural */
 /* Credit: Heydon Pickering & Andy Bell, https://every-layout.dev/ */
 
@@ -114,6 +111,13 @@ footer {
 }
 
 
+/* Page */
+
+body {
+  margin: 0;
+  background-color: #f8f8f8;
+}
+
 header {
   align-items: center;
   background-color: rebeccapurple;
@@ -123,11 +127,13 @@ header {
 }
 
 h1 {
-  font-size: 1.4rem;
+  font-size: 1.3rem;
+  margin-block: 0.5rem;
 }
 
 
-a:has(.icon.large) {
+/* Button */
+.button {
   display: flex;
   flex-direction: row;
   align-items: center;
