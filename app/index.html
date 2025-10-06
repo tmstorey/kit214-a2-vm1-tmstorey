@@ -5,20 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300..400&display=swap" rel="stylesheet">
     <link href="styles.css" rel="stylesheet">
     <link rel="icon" href="favicon.ico">
     <title>KIT214 Games by tmstorey</title>
   </head>
   <body>
-    <app-header>
-      <h1>KIT214 Games by tmstorey</h1>
-      <app-button slot="buttons" icon="reload">Reload</app-button>
-      <app-button slot="buttons" icon="unlock">API key</app-button>
-    </app-header>
-    <div class="stack center">
-      <p>Hello World!</p>
-    </div>
+    <template id="server-page">
+      <app-header>
+        <h1>KIT214 Games by tmstorey</h1>
+        <app-button slot="buttons" icon="reload">Reload</app-button>
+        <app-button slot="buttons" icon="unlock">API key</app-button>
+      </app-header>
+      <div id="server-list" class="stack center">
+        <list-item>
+          <span slot="title">Lindsay's Sample API</span>
+          <span slot="subtitle">https://utasbot.dev/kit214/vm3</span>
+        </list-item>
+      </div>
+    </template>
+    <template id="list-item">
+      <link href="styles.css" rel="stylesheet">
+      <a href="#" class="item cluster space-between">
+        <div class="stack small">
+          <h2><slot name="title">Item</slot></h2>
+          <span role="doc-subtitle"><slot name="subtitle"></slot></span>
+        </div>
+        <slot name="buttons">
+          <app-button icon="arrow-right"> </app-button>
+        </slot>
+      </a>
+    </template>
     <template id="app-button">
       <link href="styles.css" rel="stylesheet">
       <a href="#" class="button">
@@ -33,7 +50,7 @@
     <template id="app-header">
       <link href="styles.css" rel="stylesheet">
       <header class="cluster space-between">
-        <h1><slot>Header</slot></h1>
+        <slot><h1>Header</h1></slot>
         <div class="cluster">
           <slot name="buttons"></slot>
         </div>

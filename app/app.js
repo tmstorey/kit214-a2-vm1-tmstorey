@@ -8,6 +8,36 @@ async function info(baseUrl) {
 info("https://utasbot.dev/kit214/vm3");
 
 
+class ListItem extends HTMLElement {
+  static observedAttributes = [];
+
+  constructor() {
+    super();
+  }
+
+  connectedCallback() {
+    this.render();
+  }
+
+  attributeChangedCallback(name, oldValue, newValue) {
+    this.render();
+  }
+
+  render() {
+    const template = document.getElementById("list-item").content;
+    let node = template.cloneNode(true);
+    if (this.shadowRoot) {
+      this.shadowRoot.innerHTML = "";
+    } else {
+      this.attachShadow({ mode: "open" });
+    }
+    this.shadowRoot.appendChild(node);
+  }
+}
+
+customElements.define("list-item", ListItem);
+
+
 class Header extends HTMLElement {
   static observedAttributes = [];
 
@@ -72,3 +102,6 @@ class Button extends HTMLElement {
 }
 
 customElements.define("app-button", Button);
+
+let node = document.getElementById("server-page").content.cloneNode(true);
+document.body.appendChild(node);
