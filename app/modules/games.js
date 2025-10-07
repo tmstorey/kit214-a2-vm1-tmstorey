@@ -1,6 +1,6 @@
 
 import { game } from "./api.js";
-import { Throbber, ListItem, createSlotElement } from "./elements.js";
+import { createSlotElement, createButton } from "./elements.js";
 import { renderServerPage } from "./servers.js";
 
 
@@ -8,9 +8,7 @@ function createHeader(baseUrl) {
   let node = document.createElement("div");
   node.slot = "";
   node.classList = "cluster align-center";
-  let button = document.createElement("app-button");
-  button.setAttribute("icon", "arrow-left");
-  button.textContent = " ";
+  let button = createButton(" ", "arrow-left");
   button.addEventListener('click', () => renderServerPage());
   node.appendChild(button);
   let header =  document.createElement("h1");
@@ -26,11 +24,13 @@ function createGameItem(gameObject) {
   let gameMaxPlayers = createSlotElement("span", "subtitle", "Max Players: " + gameObject["maxPlayers"]);
   gameItem.append(gameTitle);
   gameItem.append(gameMaxPlayers);
-  let roomsButton = document.createElement("app-button");
-  roomsButton.setAttribute("icon", "🎮");
-  roomsButton.setAttribute("color", "rebeccapurple");
-  roomsButton.textContent = "Rooms";
-  roomsButton.slot = "buttons";
+  let deleteButton = createButton("Delete", "trash", "buttons", "red");
+  let editButton = createButton("Edit", "edit", "buttons");
+  let infoButton = createButton("GET info", "info", "buttons");
+  let roomsButton = createButton("Rooms", "🎮", "buttons", "rebeccapurple");
+  gameItem.append(deleteButton);
+  gameItem.append(editButton);
+  gameItem.append(infoButton);
   gameItem.append(roomsButton);
   return gameItem;
 }

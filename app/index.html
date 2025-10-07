@@ -49,9 +49,11 @@
           <h2><slot name="title">Item</slot></h2>
           <span role="doc-subtitle"><slot name="subtitle"></slot></span>
         </div>
-        <slot name="buttons">
-          <app-button icon="arrow-right"> </app-button>
-        </slot>
+        <div class="cluster">
+          <slot name="buttons">
+            <app-button icon="arrow-right"> </app-button>
+          </slot>
+        </div>
       </a>
     </template>
     <template id="app-button">

@@ -178,5 +178,18 @@ function createSlotElement(element, slot, text) {
   return node;
 }
 
+function createButton(text, icon, slot, color) {
+  let node = document.createElement("app-button");
+  node.textContent = text;
+  node.setAttribute("icon", icon);
+  if (slot) {
+    node.slot = slot;
+  }
+  if (color) {
+    node.setAttribute("color", color);
+  }
+  return node;
+}
 
-export { Throbber, Dialog, ListItem, Header, Button, createSlotElement };
+
+export { Throbber, Dialog, ListItem, Header, Button, createSlotElement, createButton };
