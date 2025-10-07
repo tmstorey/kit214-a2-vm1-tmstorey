@@ -8,6 +8,36 @@ async function info(baseUrl) {
 info("https://utasbot.dev/kit214/vm3");
 
 
+class Throbber extends HTMLElement {
+  static observedAttributes = [];
+
+  constructor() {
+    super();
+  }
+
+  connectedCallback() {
+    this.render();
+  }
+
+  attributeChangedCallback(name, oldValue, newValue) {
+    this.render();
+  }
+
+  render() {
+    const template = document.getElementById("app-throbber").content;
+    let node = template.cloneNode(true);
+    if (this.shadowRoot) {
+      this.shadowRoot.innerHTML = "";
+    } else {
+      this.attachShadow({ mode: "open" });
+    }
+    this.shadowRoot.appendChild(node);
+  }
+}
+
+customElements.define("app-throbber", Throbber);
+
+
 class Dialog extends HTMLElement {
   static observedAttributes = [];
 
