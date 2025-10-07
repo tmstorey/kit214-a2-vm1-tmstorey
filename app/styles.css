@@ -249,3 +249,41 @@ dialog .button:focus {
   margin-top: var(--space, 1.5rem);
 }
 
+
+/* Toast 🍞 */
+
+.toast {
+  width: 100vw;
+  position: fixed;
+  inset-block-end: 0%;
+  padding: 0.8rem;
+  text-align: center;
+  color: var(--color-light);
+  background-color: var(--color-dark);
+  opacity: 0;
+  animation: slideup 0.5s, stay 4.5s 0.5s, slidedown 0.5s 4.5s;
+}
+
+@keyframes slideup {
+  from {transform: translateY(100%); opacity: 0;}
+  to {transform: translateY(0%); opacity: 1;}
+}
+
+@keyframes stay {
+  from {transform: translateY(0%); opacity: 1;}
+  to {transform: translateY(0%); opacity: 1;}
+}
+
+@keyframes slidedown {
+  from {transform: translateY(0%); opacity: 1;}
+  to {transform: translateY(100%); opacity: 0;}
+}
+
+.toast.error {
+  background-color: #d66;
+}
+
+.toast.success {
+  background-color: #6d6;
+}
+

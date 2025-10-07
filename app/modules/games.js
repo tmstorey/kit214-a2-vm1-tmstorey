@@ -1,6 +1,6 @@
 
-import { game } from "./api.js";
-import { createSlotElement, createButton } from "./elements.js";
+import { game, joke } from "./api.js";
+import { createButton, createSlotElement, createToast } from "./elements.js";
 import { renderServerPage } from "./servers.js";
 
 
@@ -39,6 +39,11 @@ async function renderGamesPage(baseUrl) {
   let node = document.getElementById("games-page").content.cloneNode(true);
   let header = createHeader(baseUrl);
   node.querySelector("app-header").appendChild(header);
+  node.querySelector(".joke").addEventListener('click', async () => {
+    let joke_response = await joke(baseUrl);
+    let toast = createToast(joke_response["message"], "success");
+    document.querySelector("main").appendChild(toast);
+  });
   document.querySelector("main").innerHTML = "";
   document.querySelector("main").appendChild(node);
   let game_response = await game(baseUrl);

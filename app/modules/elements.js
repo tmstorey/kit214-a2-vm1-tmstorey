@@ -1,13 +1,26 @@
 
-function renderTemplate(element, templateId) {
+function getNode(templateId) {
   const template = document.getElementById(templateId).content;
   let node = template.cloneNode(true);
+  return node;
+}
+
+function renderNode(element, node) {
   if (element.shadowRoot) {
     element.shadowRoot.innerHTML = "";
   } else {
     element.attachShadow({ mode: "open" });
   }
   element.shadowRoot.appendChild(node);
+}
+
+function renderTemplate(element, templateId) {
+  let node = getNode(templateId);
+  renderNode(element, node)
+}
+
+function randomId() {
+  return Math.random().toString(36).replace("0.", "id-");
 }
 
 
@@ -109,6 +122,39 @@ class Header extends HTMLElement {
 }
 
 
+class Toast extends HTMLElement {
+  static observedAttributes = ["error", "success"];
+
+  constructor() {
+    super();
+  }
+
+  connectedCallback() {
+    this.render();
+    let id = randomId();
+    this.setAttribute("id", id);
+    setTimeout(()=>document.querySelector("#"+id).remove(), 6000);
+  }
+
+  attributeChangedCallback(name, oldValue, newValue) {
+    this.render();
+  }
+
+  render() {
+    let node = getNode("app-toast");
+    let error = this.getAttribute("error");
+    if (error) {
+      node.querySelector(".toast").classList.add("error");
+    }
+    let success = this.getAttribute("success");
+    if (success) {
+      node.querySelector(".toast").classList.add("success");
+    }
+    renderNode(this, node)
+  }
+}
+
+
 class Button extends HTMLElement {
   static observedAttributes = ["icon", "color"];
 
@@ -125,8 +171,7 @@ class Button extends HTMLElement {
   }
 
   render() {
-    const template = document.getElementById("app-button").content;
-    let node = template.cloneNode(true);
+    let node = getNode("app-button");
     let icon = this.getAttribute("icon");
     if (icon) {
       if (/^[a-z\-]*$/.test(icon)) {
@@ -168,15 +213,9 @@ customElements.define("app-throbber", Throbber);
 customElements.define("app-dialog", Dialog);
 customElements.define("list-item", ListItem);
 customElements.define("app-header", Header);
+customElements.define("app-toast", Toast);
 customElements.define("app-button", Button);
 
-
-function createSlotElement(element, slot, text) {
-  let node = document.createElement(element);
-  node.slot = slot;
-  node.textContent = text;
-  return node;
-}
 
 function createButton(text, icon, slot, color) {
   let node = document.createElement("app-button");
@@ -191,5 +230,21 @@ function createButton(text, icon, slot, color) {
   return node;
 }
 
+function createSlotElement(element, slot, text) {
+  let node = document.createElement(element);
+  node.slot = slot;
+  node.textContent = text;
+  return node;
+}
 
-export { Throbber, Dialog, ListItem, Header, Button, createSlotElement, createButton };
+function createToast(text, mode) {
+  let node = document.createElement("app-toast");
+  node.textContent = text;
+  if (mode == "error" || mode == "success") {
+    node.setAttribute(mode, "true");
+  }
+  return node;
+}
+
+
+export { Throbber, Dialog, ListItem, Header, Button, createButton, createSlotElement, createToast };

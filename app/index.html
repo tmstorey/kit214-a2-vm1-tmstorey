@@ -17,7 +17,7 @@
     <template id="server-page">
       <app-header>
         <h1>KIT214 Games by tmstorey</h1>
-        <app-button slot="buttons" icon="moon">Night mode</app-button>
+        <app-button slot="buttons" icon="moon">Dark mode</app-button>
         <app-button class="reload" slot="buttons" icon="reload">Reload</app-button>
         <app-button slot="buttons" icon="unlock">API key</app-button>
       </app-header>
@@ -28,9 +28,9 @@
     </template>
     <template id="games-page">
       <app-header>
-        <app-button slot="buttons" icon="moon">Night mode</app-button>
+        <app-button slot="buttons" icon="moon">Dark mode</app-button>
         <app-button slot="buttons" icon="plus">Add game</app-button>
-        <app-button slot="buttons" icon="☕">Joke</app-button>
+        <app-button class="joke" slot="buttons" icon="☕">Joke</app-button>
       </app-header>
       <div id="games-list" class="center">
         <app-throbber></app-throbber>
@@ -90,6 +90,12 @@
           <slot name="buttons"></slot>
         </div>
       </header>
+    </template>
+    <template id="app-toast">
+      <link href="styles.css" rel="stylesheet">
+      <div class="toast">
+        <slot></slot>
+      </div>
     </template>
     <script type="module" src="app.js" defer></script>
   </body>
