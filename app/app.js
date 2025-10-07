@@ -2,10 +2,32 @@
 async function info(baseUrl) {
   let url = baseUrl + "/info";
   let response = await fetch(url);
-  console.log(await response.json());
+  return response.json();
 }
 
-info("https://utasbot.dev/kit214/vm3");
+function createSlotElement(element, slot, text) {
+  let node = document.createElement(element);
+  node.slot = slot;
+  node.textContent = text;
+  return node;
+}
+
+async function createServerItem(baseUrl) {
+  let info_response = await info(baseUrl);
+  let serverItem = document.createElement("list-item");
+  let serverName = createSlotElement("span", "title", info_response["name"]);
+  let serverUrl = createSlotElement("span", "subtitle", baseUrl);
+  serverItem.append(serverName);
+  serverItem.append(serverUrl);
+  return serverItem;
+}
+
+async function renderServerPage() {
+  let node = document.getElementById("server-page").content.cloneNode(true);
+  let serverItem = await createServerItem("https://utasbot.dev/kit214/vm3");
+  node.querySelector("#server-list").append(serverItem);
+  document.querySelector("main").appendChild(node);
+}
 
 
 function renderTemplate(element, templateId) {
@@ -39,8 +61,6 @@ class Throbber extends HTMLElement {
     renderTemplate(this, "app-throbber");
   }
 }
-
-customElements.define("app-throbber", Throbber);
 
 
 class Dialog extends HTMLElement {
@@ -77,8 +97,6 @@ class Dialog extends HTMLElement {
   }
 }
 
-customElements.define("app-dialog", Dialog);
-
 
 class ListItem extends HTMLElement {
   static observedAttributes = [];
@@ -100,8 +118,6 @@ class ListItem extends HTMLElement {
   }
 }
 
-customElements.define("list-item", ListItem);
-
 
 class Header extends HTMLElement {
   static observedAttributes = [];
@@ -122,8 +138,6 @@ class Header extends HTMLElement {
     renderTemplate(this, "app-header");
   }
 }
-
-customElements.define("app-header", Header);
 
 
 class Button extends HTMLElement {
@@ -167,8 +181,13 @@ class Button extends HTMLElement {
   }
 }
 
+customElements.define("app-throbber", Throbber);
+customElements.define("app-dialog", Dialog);
+customElements.define("list-item", ListItem);
+customElements.define("app-header", Header);
 customElements.define("app-button", Button);
 
-let node = document.getElementById("server-page").content.cloneNode(true);
-document.querySelector("main").appendChild(node);
-document.querySelector("app-dialog").open();
+window.addEventListener('load', () => {
+  renderServerPage();
+  //document.querySelector("app-dialog").open();
+});

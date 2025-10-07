@@ -22,10 +22,6 @@
         <app-button slot="buttons" icon="unlock">API key</app-button>
       </app-header>
       <div id="server-list" class="center">
-        <list-item>
-          <span slot="title">Lindsay's Sample API</span>
-          <span slot="subtitle">https://utasbot.dev/kit214/vm3</span>
-        </list-item>
       </div>
     </template>
     <template id="app-throbber">
@@ -65,7 +61,7 @@
           <slot name="fields"></slot>
           <div class="cluster">
             <slot name="buttons">
-              <button class="button">Cancel</button>
+              <button class="button" value="Cancel">Cancel</button>
               <input type="submit" class="button" value="Save">
             </slot>
           </div>
