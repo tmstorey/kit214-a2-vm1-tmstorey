@@ -1,6 +1,7 @@
 
 import { game } from "./api.js";
 import { Throbber, ListItem, createSlotElement } from "./elements.js";
+import { renderServerPage } from "./servers.js";
 
 
 function createHeader(baseUrl) {
@@ -10,6 +11,10 @@ function createHeader(baseUrl) {
   let button = document.createElement("app-button");
   button.setAttribute("icon", "arrow-left");
   button.textContent = " ";
+  button.addEventListener('click', () => {
+    document.querySelector("main").innerHTML = "";
+    renderServerPage();
+  })
   node.appendChild(button);
   let header =  document.createElement("h1");
   header.textContent = "Games on " + baseUrl;

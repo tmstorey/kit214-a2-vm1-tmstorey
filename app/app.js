@@ -7,8 +7,8 @@ import { renderGamesPage } from "./modules/games.js";
 
 
 window.addEventListener('load', () => {
-  renderGamesPage("https://utasbot.dev/kit214/vm3");
-  //renderServerPage();
+  //renderGamesPage("https://utasbot.dev/kit214/vm3");
+  renderServerPage();
   //document.querySelector("app-dialog").open();
 });
 

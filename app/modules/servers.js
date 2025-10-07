@@ -1,6 +1,7 @@
 
 import { info } from "./api.js";
 import { createSlotElement } from "./elements.js";
+import { renderGamesPage } from "./games.js";
 
 
 async function createServerItem(baseUrl) {
@@ -10,6 +11,10 @@ async function createServerItem(baseUrl) {
   let serverUrl = createSlotElement("span", "subtitle", baseUrl);
   serverItem.append(serverName);
   serverItem.append(serverUrl);
+  serverItem.addEventListener('click', () => {
+    document.querySelector("main").innerHTML = "";
+    renderGamesPage(baseUrl);
+  })
   return serverItem;
 }
 
