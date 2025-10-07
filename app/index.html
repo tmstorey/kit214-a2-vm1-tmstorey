@@ -18,10 +18,12 @@
       <app-header>
         <h1>KIT214 Games by tmstorey</h1>
         <app-button slot="buttons" icon="moon">Night mode</app-button>
-        <app-button slot="buttons" icon="reload">Reload</app-button>
+        <app-button class="reload" slot="buttons" icon="reload">Reload</app-button>
         <app-button slot="buttons" icon="unlock">API key</app-button>
       </app-header>
-      <div id="server-list" class="center">
+      <div class="center">
+        <div id="server-list"></div>
+        <app-throbber></app-throbber>
       </div>
     </template>
     <template id="games-page">
@@ -31,6 +33,7 @@
         <app-button slot="buttons" icon="☕">Joke</app-button>
       </app-header>
       <div id="games-list" class="center">
+        <app-throbber></app-throbber>
       </div>
     </template>
     <template id="app-throbber">

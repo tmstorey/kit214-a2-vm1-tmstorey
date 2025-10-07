@@ -42,6 +42,7 @@ async function renderGamesPage(baseUrl) {
   document.querySelector("main").innerHTML = "";
   document.querySelector("main").appendChild(node);
   let game_response = await game(baseUrl);
+  document.querySelector("#games-list").querySelector("app-throbber").remove();
   game_response.forEach(gameObject => {
     let gameItem = createGameItem(gameObject);
     document.querySelector("#games-list").appendChild(gameItem);
