@@ -174,12 +174,13 @@ h2 {
   height: 2em;
   border-radius: 1em;
   padding: 0.5em;
+  cursor: pointer;
   transition: transform 0.1s ease;
 }
 
 .button:hover {
   background-color: #88888822;
-  transform: translateY(-0.05rem);
+  box-shadow: 0px 0.05rem 0.1rem #44444488;
 }
 
 

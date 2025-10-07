@@ -11,15 +11,13 @@ async function createServerItem(baseUrl) {
   let serverUrl = createSlotElement("span", "subtitle", baseUrl);
   serverItem.append(serverName);
   serverItem.append(serverUrl);
-  serverItem.addEventListener('click', () => {
-    document.querySelector("main").innerHTML = "";
-    renderGamesPage(baseUrl);
-  })
+  serverItem.addEventListener('click', () => renderGamesPage(baseUrl));
   return serverItem;
 }
 
 async function renderServerPage() {
   let node = document.getElementById("server-page").content.cloneNode(true);
+  document.querySelector("main").innerHTML = "";
   document.querySelector("main").appendChild(node);
   let serverItem = await createServerItem("https://utasbot.dev/kit214/vm3");
   document.querySelector("#server-list").appendChild(serverItem);

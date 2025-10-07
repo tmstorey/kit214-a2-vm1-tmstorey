@@ -110,7 +110,7 @@ class Header extends HTMLElement {
 
 
 class Button extends HTMLElement {
-  static observedAttributes = ["icon"];
+  static observedAttributes = ["icon", "color"];
 
   constructor() {
     super();
@@ -145,6 +145,19 @@ class Button extends HTMLElement {
       this.shadowRoot.innerHTML = "";
     } else {
       this.attachShadow({ mode: "open" });
+    }
+    let color = this.getAttribute("color");
+    if (color) {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(`
+        .button {
+          background-color: ${color};
+          color: var(--color-light, white)
+        }
+        .button:hover {
+          background-color: ${color};
+        }`);
+      this.shadowRoot.adoptedStyleSheets.push(sheet);
     }
     this.shadowRoot.appendChild(node);
   }

@@ -11,10 +11,7 @@ function createHeader(baseUrl) {
   let button = document.createElement("app-button");
   button.setAttribute("icon", "arrow-left");
   button.textContent = " ";
-  button.addEventListener('click', () => {
-    document.querySelector("main").innerHTML = "";
-    renderServerPage();
-  })
+  button.addEventListener('click', () => renderServerPage());
   node.appendChild(button);
   let header =  document.createElement("h1");
   header.textContent = "Games on " + baseUrl;
@@ -29,6 +26,12 @@ function createGameItem(gameObject) {
   let gameMaxPlayers = createSlotElement("span", "subtitle", "Max Players: " + gameObject["maxPlayers"]);
   gameItem.append(gameTitle);
   gameItem.append(gameMaxPlayers);
+  let roomsButton = document.createElement("app-button");
+  roomsButton.setAttribute("icon", "🎮");
+  roomsButton.setAttribute("color", "rebeccapurple");
+  roomsButton.textContent = "Rooms";
+  roomsButton.slot = "buttons";
+  gameItem.append(roomsButton);
   return gameItem;
 }
 
@@ -36,6 +39,7 @@ async function renderGamesPage(baseUrl) {
   let node = document.getElementById("games-page").content.cloneNode(true);
   let header = createHeader(baseUrl);
   node.querySelector("app-header").appendChild(header);
+  document.querySelector("main").innerHTML = "";
   document.querySelector("main").appendChild(node);
   let game_response = await game(baseUrl);
   game_response.forEach(gameObject => {
