@@ -7,7 +7,9 @@
   font-weight: 400;
   font-style: normal;
   font-variation-settings: "wdth" 100;
-  color: #666;
+  --color-light: #f8f8f8;
+  --color-dark: #444;
+  color: var(--color-dark);
 }
 
 a {
@@ -116,7 +118,7 @@ footer {
 
 body {
   margin: 0;
-  background-color: #f8f8f8;
+  background-color: var(--color-light);
 }
 
 header {
@@ -157,6 +159,11 @@ h2 {
   display: flex;
   flex-direction: row;
   align-items: center;
+  border: none;
+  background-color: transparent;
+  color: currentColor;
+  font-family: "Roboto", sans-serif;
+  font-size: 1em;
   gap: 0.4em;
   height: 2em;
   border-radius: 1em;
@@ -182,5 +189,47 @@ h2 {
 
 .item:hover {
   background-color: #88888822;
+}
+
+
+/* Dialog */
+
+dialog {
+  border: none;
+  border-radius: 2rem;
+  padding: 2rem;
+  padding-block: 1rem;
+}
+
+app-dialog input[type="text"] {
+  border: transparent;
+  border-bottom: 1px solid var(--color-dark);
+  padding-bottom: 1px;
+  font-size: 1rem;
+}
+
+app-dialog input[type="text"]:focus-visible {
+  outline: none;
+  border-bottom: 2px solid #0088ff;
+  padding-bottom: 0px;
+}
+
+dialog h2 {
+  font-size: 1.3rem;
+}
+
+dialog .cluster {
+  justify-content: flex-end;
+}
+
+dialog .button {
+  color: var(--color-dark);
+  border: none;
+  align-items: initial;
+}
+
+dialog .button:focus-visible {
+  outline: none;
+  text-decoration: underline #0088ff 2px;
 }
 

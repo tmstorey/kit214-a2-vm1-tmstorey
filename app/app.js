@@ -33,6 +33,20 @@ class Dialog extends HTMLElement {
     }
     this.shadowRoot.appendChild(node);
   }
+
+  open() {
+    if (!this.shadowRoot) {
+      this.render()
+    }
+    this.shadowRoot.querySelector("dialog").showModal();
+  }
+
+  close() {
+    if (!this.shadowRoot) {
+      this.render()
+    }
+    this.shadowRoot.querySelector("dialog").close();
+  }
 }
 
 customElements.define("app-dialog", Dialog);
@@ -143,3 +157,4 @@ customElements.define("app-button", Button);
 
 let node = document.getElementById("server-page").content.cloneNode(true);
 document.querySelector("main").appendChild(node);
+document.querySelector("app-dialog").open();

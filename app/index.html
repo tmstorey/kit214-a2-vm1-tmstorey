@@ -42,24 +42,24 @@
     </template>
     <template id="app-button">
       <link href="styles.css" rel="stylesheet">
-      <a href="#" class="button">
+      <button class="button">
         <slot name="icon">
           <svg class="icon large">
             <use xlink:href="bytesize-symbols.min.svg#i-link"></use>
           </svg>
         </slot>
         <slot><span>Button</span></slot>
-      </a>
+      </button>
     </template>
     <template id="app-dialog">
       <link href="styles.css" rel="stylesheet">
       <dialog closedby="any">
         <h2><slot name="title">Heading</slot></h2>
-        <form>
+        <form method="dialog" class="stack">
           <slot name="fields"></slot>
           <div class="cluster">
             <slot name="buttons">
-              <a href="#" class="button">Cancel</a>
+              <button class="button">Cancel</button>
               <input type="submit" class="button" value="Save">
             </slot>
           </div>
