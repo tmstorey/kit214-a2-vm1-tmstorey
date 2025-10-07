@@ -12,7 +12,7 @@
     <title>KIT214 Games by tmstorey</title>
   </head>
   <body>
-    <main>
+    <main class="stack">
     </main>
     <template id="server-page">
       <app-header>
@@ -21,18 +21,17 @@
         <app-button slot="buttons" icon="reload">Reload</app-button>
         <app-button slot="buttons" icon="unlock">API key</app-button>
       </app-header>
-      <div id="server-list" class="stack center">
+      <div id="server-list" class="center">
         <list-item>
           <span slot="title">Lindsay's Sample API</span>
           <span slot="subtitle">https://utasbot.dev/kit214/vm3</span>
         </list-item>
-        <app-throbber></app-throbber>
       </div>
     </template>
     <template id="app-throbber">
       <link href="styles.css" rel="stylesheet">
       <div class="center">
-        <img src="throbber.svg">
+        <img src="throbber.svg" class="throbber">
       </div>
     </template>
     <template id="list-item">

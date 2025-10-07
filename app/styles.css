@@ -34,7 +34,8 @@ nav,
 main,
 section,
 hgroup,
-footer {
+footer,
+app-header {
   max-inline-size: none;
 }
 
@@ -208,7 +209,7 @@ app-dialog input[type="text"] {
   font-size: 1rem;
 }
 
-app-dialog input[type="text"]:focus-visible {
+app-dialog input[type="text"]:focus {
   outline: none;
   border-bottom: 2px solid #0088ff;
   padding-bottom: 0px;
@@ -228,8 +229,16 @@ dialog .button {
   align-items: initial;
 }
 
-dialog .button:focus-visible {
+dialog .button:focus {
   outline: none;
   text-decoration: underline #0088ff 2px;
+}
+
+
+/* Throbber */
+
+.throbber {
+  width: 50%;
+  margin-top: var(--space, 1.5rem);
 }
 

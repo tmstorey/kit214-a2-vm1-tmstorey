@@ -8,6 +8,18 @@ async function info(baseUrl) {
 info("https://utasbot.dev/kit214/vm3");
 
 
+function renderTemplate(element, templateId) {
+  const template = document.getElementById(templateId).content;
+  let node = template.cloneNode(true);
+  if (element.shadowRoot) {
+    element.shadowRoot.innerHTML = "";
+  } else {
+    element.attachShadow({ mode: "open" });
+  }
+  element.shadowRoot.appendChild(node);
+}
+
+
 class Throbber extends HTMLElement {
   static observedAttributes = [];
 
@@ -24,14 +36,7 @@ class Throbber extends HTMLElement {
   }
 
   render() {
-    const template = document.getElementById("app-throbber").content;
-    let node = template.cloneNode(true);
-    if (this.shadowRoot) {
-      this.shadowRoot.innerHTML = "";
-    } else {
-      this.attachShadow({ mode: "open" });
-    }
-    this.shadowRoot.appendChild(node);
+    renderTemplate(this, "app-throbber");
   }
 }
 
@@ -54,14 +59,7 @@ class Dialog extends HTMLElement {
   }
 
   render() {
-    const template = document.getElementById("app-dialog").content;
-    let node = template.cloneNode(true);
-    if (this.shadowRoot) {
-      this.shadowRoot.innerHTML = "";
-    } else {
-      this.attachShadow({ mode: "open" });
-    }
-    this.shadowRoot.appendChild(node);
+    renderTemplate(this, "app-dialog");
   }
 
   open() {
@@ -98,14 +96,7 @@ class ListItem extends HTMLElement {
   }
 
   render() {
-    const template = document.getElementById("list-item").content;
-    let node = template.cloneNode(true);
-    if (this.shadowRoot) {
-      this.shadowRoot.innerHTML = "";
-    } else {
-      this.attachShadow({ mode: "open" });
-    }
-    this.shadowRoot.appendChild(node);
+    renderTemplate(this, "list-item")
   }
 }
 
@@ -128,14 +119,7 @@ class Header extends HTMLElement {
   }
 
   render() {
-    const template = document.getElementById("app-header").content;
-    let node = template.cloneNode(true);
-    if (this.shadowRoot) {
-      this.shadowRoot.innerHTML = "";
-    } else {
-      this.attachShadow({ mode: "open" });
-    }
-    this.shadowRoot.appendChild(node);
+    renderTemplate(this, "app-header");
   }
 }
 
