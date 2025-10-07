@@ -150,4 +150,20 @@ class Button extends HTMLElement {
   }
 }
 
-export { Throbber, Dialog, ListItem, Header, Button };
+
+customElements.define("app-throbber", Throbber);
+customElements.define("app-dialog", Dialog);
+customElements.define("list-item", ListItem);
+customElements.define("app-header", Header);
+customElements.define("app-button", Button);
+
+
+function createSlotElement(element, slot, text) {
+  let node = document.createElement(element);
+  node.slot = slot;
+  node.textContent = text;
+  return node;
+}
+
+
+export { Throbber, Dialog, ListItem, Header, Button, createSlotElement };

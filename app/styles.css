@@ -71,6 +71,11 @@ app-header {
   justify-content: space-between;
 }
 
+.cluster.align-center {
+  flex-direction: row;
+  align-items: center;
+}
+
 
 .center {
   box-sizing: content-box;

@@ -1,0 +1,42 @@
+
+import { game } from "./api.js";
+import { Throbber, ListItem, createSlotElement } from "./elements.js";
+
+
+function createHeader(baseUrl) {
+  let node = document.createElement("div");
+  node.slot = "";
+  node.classList = "cluster align-center";
+  let button = document.createElement("app-button");
+  button.setAttribute("icon", "arrow-left");
+  button.textContent = " ";
+  node.appendChild(button);
+  let header =  document.createElement("h1");
+  header.textContent = "Games on " + baseUrl;
+  node.appendChild(header);
+  return node;
+}
+
+
+function createGameItem(gameObject) {
+  let gameItem = document.createElement("list-item");
+  let gameTitle = createSlotElement("span", "title", gameObject["title"]);
+  let gameMaxPlayers = createSlotElement("span", "subtitle", "Max Players: " + gameObject["maxPlayers"]);
+  gameItem.append(gameTitle);
+  gameItem.append(gameMaxPlayers);
+  return gameItem;
+}
+
+async function renderGamesPage(baseUrl) {
+  let node = document.getElementById("games-page").content.cloneNode(true);
+  let header = createHeader(baseUrl);
+  node.querySelector("app-header").appendChild(header);
+  document.querySelector("main").appendChild(node);
+  let game_response = await game(baseUrl);
+  game_response.forEach(gameObject => {
+    let gameItem = createGameItem(gameObject);
+    document.querySelector("#games-list").appendChild(gameItem);
+  });
+}
+
+export { renderGamesPage };
