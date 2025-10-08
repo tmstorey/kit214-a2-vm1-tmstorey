@@ -35,6 +35,7 @@ main,
 section,
 hgroup,
 footer,
+canvas,
 app-header {
   max-inline-size: none;
 }
@@ -308,5 +309,14 @@ dialog .button:focus {
 
 .toast.success {
   background-color: #6d6;
+}
+
+/* Canvas */
+
+canvas {
+  width: calc(100% - 2rem);
+  height: calc(100vh - 8.8rem);
+  margin: 1rem;
+  background-color: #ddd;
 }
 

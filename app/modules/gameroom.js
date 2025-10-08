@@ -1,5 +1,5 @@
 
-import { game, gameroom } from "./api.js";
+import { game, gameroom, room } from "./api.js";
 import { createButton, createBackButton } from "./elements.js";
 import { serverIdToUrl } from "./servers.js";
 
@@ -27,12 +27,16 @@ function renderGameroomPage(params, router) {
   header.appendChild(button);
   header.appendChild(h1);
 
-  let throbber = node.querySelector("app-throbber");
-  let pre = node.querySelector("pre");
+  let players = node.querySelector("#players");
   game.get(serverUrl, gameId).then(async (gameObject)=>{
-    let state = await gameroom.state(gameObject["url"], roomId);
-    pre.textContent = JSON.stringify(state, null, 2);
-    throbber.remove();
+    //let state = await gameroom.state(gameObject["url"], roomId);
+    //pre.textContent = JSON.stringify(state, null, 2);
+    let room_response = await room.get(serverUrl, gameId, roomId);
+    if (room_response["players"] == []) {
+      players.textContent = "No players connected";
+    } else {
+      players.textContent = "Players: " + room_response["players"].join(",");
+    }
   });
   return node;
 }
