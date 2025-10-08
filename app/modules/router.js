@@ -18,6 +18,7 @@ class Router {
       "/app": renderServerPage,
       "/app/:serverId": renderGamesPage, 
     };
+    window.addEventListener("popstate", (_event) => {this.renderRoute();});
   }
 
   renderRoute(){
