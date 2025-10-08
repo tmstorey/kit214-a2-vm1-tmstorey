@@ -1,7 +1,7 @@
 
 import { game, joke } from "./api.js";
 import { createButton, createSlotElement, createToast } from "./elements.js";
-import { renderServerPage, serverIdToUrl } from "./servers.js";
+import { serverIdToUrl } from "./servers.js";
 
 
 function createHeader(serverUrl, router) {
@@ -30,7 +30,7 @@ function createGameItem(gameObject, serverUrl, router) {
   infoButton.addEventListener('click', async () => {
     game.get(serverUrl, gameObject["id"]).then(console.log);
   });
-  roomsButton.addEventListener('click', () => router.go(`rooms/${gameObject["id"]}`));
+  roomsButton.addEventListener('click', () => router.go(`rooms/${gameObject["id"]}/`));
   gameItem.append(deleteButton);
   gameItem.append(editButton);
   gameItem.append(infoButton);

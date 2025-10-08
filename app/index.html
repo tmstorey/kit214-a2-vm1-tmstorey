@@ -37,6 +37,16 @@
         <app-throbber></app-throbber>
       </div>
     </template>
+    <template id="rooms-page">
+      <app-header>
+        <app-button class="dark-mode" slot="buttons" icon="moon">Dark mode</app-button>
+        <app-button class="create-room" slot="buttons" icon="plus">Create room</app-button>
+      </app-header>
+      <div class="center">
+        <div id="rooms-list"></div>
+        <app-throbber></app-throbber>
+      </div>
+    </template>
     <template id="list-item">
       <link href="/app/styles.css" rel="stylesheet">
       <div class="item cluster space-between">

@@ -194,9 +194,9 @@ h2 {
   font-size: 0.8em;
   gap: 0.4em;
   height: 2em;
-  border-radius: 1em;
+  border-radius: 1.5em;
   padding-block: 1.2em;
-  padding-inline: 0.5em;
+  padding-inline: 0.6em;
   cursor: pointer;
   transition: transform 0.1s ease;
 }
