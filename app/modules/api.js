@@ -1,9 +1,9 @@
 
-async function fetchAPI(baseUrl, endpoint, timeout, options = {}) {
+async function fetchAPI(baseUrl, endpoint, timeout, use_key, options = {}) {
   let url = baseUrl + endpoint;
   let api_headers = {};
   let x_api_key = localStorage.getItem("x-api-key");
-  if (x_api_key) {
+  if (x_api_key && use_key) {
     api_headers["x-api-key"] = x_api_key;
   }
   let abort = new AbortController();
@@ -21,7 +21,11 @@ const api = {
   timeout: 5000,
 
   async get(baseUrl, endpoint) {
-    return fetchAPI(baseUrl, endpoint, this.timeout);
+    return fetchAPI(baseUrl, endpoint, this.timeout, true);
+  },
+
+  async getFast(baseUrl, endpoint) {
+    return fetchAPI(baseUrl, endpoint, 1000, false);
   },
 
   async post(baseUrl, endpoint, postObject) {
@@ -33,7 +37,15 @@ const api = {
       method: "post",
       body: string
     };
-    return fetchAPI(baseUrl, endpoint, this.timeout, options);
+    return fetchAPI(baseUrl, endpoint, this.timeout, true, options);
+  },
+
+  async postFast(baseUrl, endpoint, postObject) {
+    let options = {
+      method: "post",
+      body: string
+    };
+    return fetchAPI(baseUrl, endpoint, 1000, false, options);
   },
 
   async put(baseUrl, endpoint, putObject) {
@@ -41,12 +53,12 @@ const api = {
       method: "put",
       body: JSON.stringify(putObject)
     };
-    return fetchAPI(baseUrl, endpoint, this.timeout, options);
+    return fetchAPI(baseUrl, endpoint, this.timeout, true, options);
   },
 
   async delete(baseUrl, endpoint) {
     let options = { method: "delete" };
-    return fetchAPI(baseUrl, endpoint, this.timeout, options);
+    return fetchAPI(baseUrl, endpoint, this.timeout, true, options);
   }
 };
 
@@ -120,4 +132,25 @@ const player = {
   },
 };
 
-export { info, game, room, player, joke };
+const gameroom = {
+  async state(baseUrl, roomId) {
+    let endpoint = `/room/${roomId}/state`;
+    return api.getFast(baseUrl, endpoint);
+  },
+  
+  async input(baseUrl, roomId, inputObject) {
+    let endpoint = `/room/${roomId}/input`;
+    if (inputObject){
+      return api.postFast(baseUrl, endpoint, inputObject);
+    } else {
+      return api.getFast(baseUrl, endpoint);
+    }
+  },
+
+  async tick(baseUrl, roomId) {
+    let endpoint = `/room/${roomId}/tick`;
+    return api.getFast(baseUrl, endpoint);
+  },
+};
+
+export { info, joke, game, room, player, gameroom };

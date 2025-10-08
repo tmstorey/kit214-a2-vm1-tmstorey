@@ -230,6 +230,14 @@ function createButton(text, icon, slot, color) {
   return node;
 }
 
+function createBackButton(url, router) {
+  let node = document.createElement("app-button");
+  node.textContent = " ";
+  node.setAttribute("icon", "arrow-left");
+  node.addEventListener('click', () => router.go(url));
+  return node;
+}
+
 function createSlotElement(element, slot, text) {
   let node = document.createElement(element);
   node.slot = slot;
@@ -247,4 +255,4 @@ function createToast(text, mode) {
 }
 
 
-export { Throbber, Dialog, ListItem, Header, Button, createButton, createSlotElement, createToast };
+export { Throbber, Dialog, ListItem, Header, Button, createButton, createBackButton, createSlotElement, createToast };

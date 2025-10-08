@@ -90,10 +90,6 @@ function renderServerPage(params, router) {
   Promise.allSettled(promises).then(()=>{
     document.querySelector("#server-list").parentNode.querySelector("app-throbber").remove();
   }).catch(()=>{});
-  /*
-  document.querySelector("main").innerHTML = "";
-  document.querySelector("main").appendChild(node);
-  */
   return node;
 }
 

@@ -1,21 +1,8 @@
 
 import { game, joke } from "./api.js";
-import { createButton, createSlotElement, createToast } from "./elements.js";
+import { createButton, createBackButton, createSlotElement, createToast } from "./elements.js";
 import { serverIdToUrl } from "./servers.js";
 
-
-function createHeader(serverUrl, router) {
-  let node = document.createElement("div");
-  node.slot = "";
-  node.classList = "cluster align-center";
-  let button = createButton(" ", "arrow-left");
-  button.addEventListener('click', () => router.go("/app/"));
-  node.appendChild(button);
-  let header =  document.createElement("h1");
-  header.textContent = "Games on " + serverUrl;
-  node.appendChild(header);
-  return node;
-}
 
 function createGameItem(gameObject, serverUrl, router) {
   let gameItem = document.createElement("list-item");
@@ -41,13 +28,20 @@ function createGameItem(gameObject, serverUrl, router) {
 function renderGamesPage(params, router) {
   let serverUrl = serverIdToUrl(params["serverId"]);
   let node = document.getElementById("games-page").content.cloneNode(true);
-  let header = createHeader(serverUrl, router);
-  node.querySelector("app-header").appendChild(header);
+
+  let header = node.querySelector("app-header")
+  let button = createBackButton("/app/", router);
+  let h1 =  document.createElement("h1");
+  h1.textContent = "Games on " + serverUrl;
+  header.appendChild(button);
+  header.appendChild(h1);
+
   node.querySelector(".joke").addEventListener('click', async () => {
     let joke_response = await joke(serverUrl);
     let toast = createToast(joke_response["message"], "success");
     document.querySelector("main").appendChild(toast);
   });
+  
   let gamesList = node.querySelector("#games-list");
   let throbber = node.querySelector("app-throbber");
   game.get(serverUrl).then((game_response)=>{
@@ -57,10 +51,6 @@ function renderGamesPage(params, router) {
     });
     throbber.remove();
   });
-  /*
-  document.querySelector("main").innerHTML = "";
-  document.querySelector("main").appendChild(node);
-  */
   return node;
 }
 

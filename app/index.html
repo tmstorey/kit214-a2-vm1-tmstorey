@@ -47,6 +47,16 @@
         <app-throbber></app-throbber>
       </div>
     </template>
+    <template id="gameroom-page">
+      <app-header>
+        <app-button class="dark-mode" slot="buttons" icon="moon">Dark mode</app-button>
+      </app-header>
+      <div class="center">
+        <app-throbber></app-throbber>
+        <code><pre></pre></code>
+      </div>
+      <canvas id="#canvas"></canvas>
+    </template>
     <template id="list-item">
       <link href="/app/styles.css" rel="stylesheet">
       <div class="item cluster space-between">
@@ -90,7 +100,9 @@
     <template id="app-header">
       <link href="/app/styles.css" rel="stylesheet">
       <header class="cluster space-between">
-        <slot><h1>Header</h1></slot>
+        <div class="cluster align-center">
+          <slot><h1>Header</h1></slot>
+        </div>
         <div class="cluster">
           <slot name="buttons"></slot>
         </div>

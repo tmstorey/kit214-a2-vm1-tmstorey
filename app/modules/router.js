@@ -2,6 +2,7 @@
 import { renderServerPage } from "./servers.js";
 import { renderGamesPage } from "./games.js";
 import { renderRoomsPage } from "./rooms.js";
+import { renderGameroomPage } from "./gameroom.js";
 
 function segments(path) {
   if (path.startsWith("/")) {
@@ -18,7 +19,8 @@ class Router {
     this.routes = {
       "/app": renderServerPage,
       "/app/:serverId": renderGamesPage, 
-      "/app/:serverId/rooms/:gameId": renderRoomsPage, 
+      "/app/:serverId/rooms/:gameId": renderRoomsPage,
+      "/app/:serverId/rooms/:gameId/:roomId": renderGameroomPage,
     };
     window.addEventListener("popstate", (_event) => {this.renderRoute();});
   }
