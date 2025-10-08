@@ -12,7 +12,7 @@
     <title>KIT214 Games by tmstorey</title>
   </head>
   <body>
-    <main class="stack">
+    <main class="stack small">
     </main>
     <template id="server-page">
       <app-header>
@@ -38,7 +38,7 @@
     </template>
     <template id="list-item">
       <link href="/app/styles.css" rel="stylesheet">
-      <a href="#" class="item cluster space-between">
+      <div class="item cluster space-between">
         <div class="stack small">
           <h2><slot name="title">Item</slot></h2>
           <span role="doc-subtitle"><slot name="subtitle"></slot></span>
@@ -48,14 +48,14 @@
             <app-button icon="arrow-right"> </app-button>
           </slot>
         </div>
-      </a>
+      </div>
     </template>
     <template id="app-button">
       <link href="/app/styles.css" rel="stylesheet">
       <button class="button">
         <slot name="icon">
           <svg class="icon large">
-            <use xlink:href="bytesize-symbols.min.svg#i-link"></use>
+            <use xlink:href="/app/bytesize-symbols.min.svg#i-link"></use>
           </svg>
         </slot>
         <slot><span>Button</span></slot>

@@ -1,22 +1,21 @@
 
 import { game, joke } from "./api.js";
 import { createButton, createSlotElement, createToast } from "./elements.js";
-import { renderServerPage } from "./servers.js";
+import { renderServerPage, serverIdToUrl } from "./servers.js";
 
 
-function createHeader(baseUrl) {
+function createHeader(serverUrl, router) {
   let node = document.createElement("div");
   node.slot = "";
   node.classList = "cluster align-center";
   let button = createButton(" ", "arrow-left");
-  button.addEventListener('click', () => renderServerPage());
+  button.addEventListener('click', () => router.go("/app/"));
   node.appendChild(button);
   let header =  document.createElement("h1");
-  header.textContent = "Games on " + baseUrl;
+  header.textContent = "Games on " + serverUrl;
   node.appendChild(header);
   return node;
 }
-
 
 function createGameItem(gameObject) {
   let gameItem = document.createElement("list-item");
@@ -35,18 +34,19 @@ function createGameItem(gameObject) {
   return gameItem;
 }
 
-async function renderGamesPage(baseUrl) {
+async function renderGamesPage(params, router) {
+  let serverUrl = serverIdToUrl(params["serverId"]);
   let node = document.getElementById("games-page").content.cloneNode(true);
-  let header = createHeader(baseUrl);
+  let header = createHeader(serverUrl, router);
   node.querySelector("app-header").appendChild(header);
   node.querySelector(".joke").addEventListener('click', async () => {
-    let joke_response = await joke(baseUrl);
+    let joke_response = await joke(serverUrl);
     let toast = createToast(joke_response["message"], "success");
     document.querySelector("main").appendChild(toast);
   });
   document.querySelector("main").innerHTML = "";
   document.querySelector("main").appendChild(node);
-  let game_response = await game(baseUrl);
+  let game_response = await game(serverUrl);
   document.querySelector("#games-list").querySelector("app-throbber").remove();
   game_response.forEach(gameObject => {
     let gameItem = createGameItem(gameObject);

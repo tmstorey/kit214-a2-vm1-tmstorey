@@ -158,6 +158,10 @@ h2 {
   font-size: 1.8cap;
 }
 
+.pointer {
+  cursor: pointer;
+}
+
 
 /* Button */
 
