@@ -1,6 +1,7 @@
 const https = require('https');
 const fs = require('fs');
 const express = require('express');
+const path = require('path');
 
 const PORT = 3389;
 
@@ -14,6 +15,15 @@ app.use((req, res, next) => {
 });
 
 app.use('/app', express.static('app'));
+
+//app.use('/static', express.static('static'));
+
+function single_page_app(req, res){
+    res.sendFile("app/index.html", { root: path.join(__dirname) });
+}
+
+app.use(/\/app\/vm.*/, single_page_app);
+
 
 try {
     const options = {

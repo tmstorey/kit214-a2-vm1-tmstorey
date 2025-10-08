@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300..400&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Emoji&text=🔅☕🎮&display=swap" rel="stylesheet">
-    <link href="styles.css" rel="stylesheet">
+    <link href="/app/styles.css" rel="stylesheet">
     <link rel="icon" href="favicon.ico">
     <title>KIT214 Games by tmstorey</title>
   </head>
@@ -17,9 +17,9 @@
     <template id="server-page">
       <app-header>
         <h1>KIT214 Games by tmstorey</h1>
-        <app-button slot="buttons" icon="moon">Dark mode</app-button>
+        <app-button class="dark-mode" slot="buttons" icon="moon">Dark mode</app-button>
         <app-button class="reload" slot="buttons" icon="reload">Reload</app-button>
-        <app-button slot="buttons" icon="unlock">API key</app-button>
+        <app-button class="api-key" slot="buttons" icon="unlock">API key</app-button>
       </app-header>
       <div class="center">
         <div id="server-list"></div>
@@ -28,22 +28,16 @@
     </template>
     <template id="games-page">
       <app-header>
-        <app-button slot="buttons" icon="moon">Dark mode</app-button>
-        <app-button slot="buttons" icon="plus">Add game</app-button>
+        <app-button class="dark-mode" slot="buttons" icon="moon">Dark mode</app-button>
+        <app-button class="add-game" slot="buttons" icon="plus">Add game</app-button>
         <app-button class="joke" slot="buttons" icon="☕">Joke</app-button>
       </app-header>
       <div id="games-list" class="center">
         <app-throbber></app-throbber>
       </div>
     </template>
-    <template id="app-throbber">
-      <link href="styles.css" rel="stylesheet">
-      <div class="center">
-        <img src="throbber.svg" class="throbber">
-      </div>
-    </template>
     <template id="list-item">
-      <link href="styles.css" rel="stylesheet">
+      <link href="/app/styles.css" rel="stylesheet">
       <a href="#" class="item cluster space-between">
         <div class="stack small">
           <h2><slot name="title">Item</slot></h2>
@@ -57,7 +51,7 @@
       </a>
     </template>
     <template id="app-button">
-      <link href="styles.css" rel="stylesheet">
+      <link href="/app/styles.css" rel="stylesheet">
       <button class="button">
         <slot name="icon">
           <svg class="icon large">
@@ -68,7 +62,7 @@
       </button>
     </template>
     <template id="app-dialog">
-      <link href="styles.css" rel="stylesheet">
+      <link href="/app/styles.css" rel="stylesheet">
       <dialog closedby="any">
         <h2><slot name="title">Heading</slot></h2>
         <form method="dialog" class="stack">
@@ -83,7 +77,7 @@
       </dialog>
     </template>
     <template id="app-header">
-      <link href="styles.css" rel="stylesheet">
+      <link href="/app/styles.css" rel="stylesheet">
       <header class="cluster space-between">
         <slot><h1>Header</h1></slot>
         <div class="cluster">
@@ -91,12 +85,18 @@
         </div>
       </header>
     </template>
+    <template id="app-throbber">
+      <link href="/app/styles.css" rel="stylesheet">
+      <div class="center">
+        <img src="throbber.svg" class="throbber">
+      </div>
+    </template>
     <template id="app-toast">
-      <link href="styles.css" rel="stylesheet">
+      <link href="/app/styles.css" rel="stylesheet">
       <div class="toast">
         <slot></slot>
       </div>
     </template>
-    <script type="module" src="app.js" defer></script>
+    <script type="module" src="/app/app.js" defer></script>
   </body>
 </html>
