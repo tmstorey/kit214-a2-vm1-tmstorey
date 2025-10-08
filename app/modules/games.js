@@ -17,7 +17,7 @@ function createHeader(serverUrl, router) {
   return node;
 }
 
-function createGameItem(gameObject) {
+function createGameItem(gameObject, serverUrl) {
   let gameItem = document.createElement("list-item");
   let gameTitle = createSlotElement("span", "title", gameObject["title"]);
   let gameMaxPlayers = createSlotElement("span", "subtitle", "Max Players: " + gameObject["maxPlayers"]);
@@ -27,6 +27,9 @@ function createGameItem(gameObject) {
   let editButton = createButton("Edit", "edit", "buttons");
   let infoButton = createButton("GET info", "info", "buttons");
   let roomsButton = createButton("Rooms", "🎮", "buttons", "rebeccapurple");
+  infoButton.addEventListener('click', async () => {
+    game.get(serverUrl, gameObject["id"]).then(console.log);
+  });
   gameItem.append(deleteButton);
   gameItem.append(editButton);
   gameItem.append(infoButton);
@@ -46,10 +49,10 @@ async function renderGamesPage(params, router) {
   });
   document.querySelector("main").innerHTML = "";
   document.querySelector("main").appendChild(node);
-  let game_response = await game(serverUrl);
+  let game_response = await game.get(serverUrl);
   document.querySelector("#games-list").querySelector("app-throbber").remove();
   game_response.forEach(gameObject => {
-    let gameItem = createGameItem(gameObject);
+    let gameItem = createGameItem(gameObject, serverUrl);
     document.querySelector("#games-list").appendChild(gameItem);
   });
 }
