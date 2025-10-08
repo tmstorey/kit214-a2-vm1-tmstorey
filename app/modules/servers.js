@@ -55,22 +55,22 @@ function getServerUrls() {
   return urls;
 }
 
-async function createServerItem(baseUrl, router) {
-  let info_response = await info(baseUrl);
+async function createServerItem(serverUrl, router) {
+  let info_response = await info(serverUrl);
   let serverItem = document.createElement("list-item");
-  let serverName = createSlotElement("span", "title", info_response["name"]);
-  let serverUrl = createSlotElement("span", "subtitle", baseUrl);
-  let serverId = serverUrlToId(baseUrl);
-  serverItem.append(serverName);
-  serverItem.append(serverUrl);
-  serverItem.addEventListener('click', () => router.go(`/app/${serverId}`));
+  let nameSpan = createSlotElement("span", "title", info_response["name"]);
+  let urlSpan = createSlotElement("span", "subtitle", serverUrl);
+  let serverId = serverUrlToId(serverUrl);
+  serverItem.append(nameSpan);
+  serverItem.append(urlSpan);
+  serverItem.addEventListener('click', () => router.go(`/app/${serverId}/`));
   serverItem.classList.add("pointer");
   return serverItem;
 }
 
 async function renderServerPage(params, router) {
   let node = document.getElementById("server-page").content.cloneNode(true);
-  node.querySelector(".reload").addEventListener('click', () => router.go("/app/"));;
+  node.querySelector(".reload").addEventListener('click', () => router.go("/app/"));
   document.querySelector("main").innerHTML = "";
   document.querySelector("main").appendChild(node);
   if (params["error"]) {
@@ -80,15 +80,17 @@ async function renderServerPage(params, router) {
   let serverUrls = getServerUrls();
   let promises = [];
   for (const url of serverUrls) {
-    let serverPromise = createServerItem(url, router);
-    promises.push(serverPromise);
-    serverPromise.then((serverItem)=>{
+    let serverId = serverUrlToId(url);
+    let serverPromise = createServerItem(url, router).then((serverItem)=>{
       document.querySelector("#server-list").appendChild(serverItem);
+    }).catch(()=>{
+      //console.debug(`Server ${serverId} is unavailable`);
     });
+    promises.push(serverPromise);
   }
   Promise.allSettled(promises).then(()=>{
     document.querySelector("#server-list").parentNode.querySelector("app-throbber").remove();
-  })
+  }).catch(()=>{});
 }
 
 export { renderServerPage, serverUrlToId, serverIdToUrl };

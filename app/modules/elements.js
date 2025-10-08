@@ -175,7 +175,7 @@ class Button extends HTMLElement {
     let icon = this.getAttribute("icon");
     if (icon) {
       if (/^[a-z\-]*$/.test(icon)) {
-        node.querySelector("use").setAttribute("xlink:href","bytesize-symbols.min.svg#i-"+icon);
+        node.querySelector("use").setAttribute("xlink:href","/app/bytesize-symbols.min.svg#i-"+icon);
       } else {
         node.querySelector("svg").remove();
         let span = document.createElement("span");
