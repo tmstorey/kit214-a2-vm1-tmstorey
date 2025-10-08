@@ -8,11 +8,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300..400&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Emoji&text=🔅☕🎮&display=swap" rel="stylesheet">
     <link href="/app/styles.css" rel="stylesheet">
-    <link rel="icon" href="favicon.ico">
+    <link rel="icon" href="/app/favicon.ico">
     <title>KIT214 Games by tmstorey</title>
   </head>
   <body>
-    <main class="stack">
+    <main>
     </main>
     <template id="server-page">
       <app-header>
@@ -32,7 +32,8 @@
         <app-button class="add-game" slot="buttons" icon="plus">Add game</app-button>
         <app-button class="joke" slot="buttons" icon="☕">Joke</app-button>
       </app-header>
-      <div id="games-list" class="center">
+      <div class="center">
+        <div id="games-list"></div>
         <app-throbber></app-throbber>
       </div>
     </template>
@@ -88,7 +89,7 @@
     <template id="app-throbber">
       <link href="/app/styles.css" rel="stylesheet">
       <div class="center">
-        <img src="throbber.svg" class="throbber">
+        <img src="/app/throbber.svg" class="throbber">
       </div>
     </template>
     <template id="app-toast">

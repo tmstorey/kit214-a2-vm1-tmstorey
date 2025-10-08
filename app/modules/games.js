@@ -38,7 +38,7 @@ function createGameItem(gameObject, serverUrl, router) {
   return gameItem;
 }
 
-async function renderGamesPage(params, router) {
+function renderGamesPage(params, router) {
   let serverUrl = serverIdToUrl(params["serverId"]);
   let node = document.getElementById("games-page").content.cloneNode(true);
   let header = createHeader(serverUrl, router);
@@ -48,14 +48,20 @@ async function renderGamesPage(params, router) {
     let toast = createToast(joke_response["message"], "success");
     document.querySelector("main").appendChild(toast);
   });
+  let gamesList = node.querySelector("#games-list");
+  let throbber = node.querySelector("app-throbber");
+  game.get(serverUrl).then((game_response)=>{
+    game_response.forEach(gameObject => {
+      let gameItem = createGameItem(gameObject, serverUrl, router);
+      gamesList.appendChild(gameItem);
+    });
+    throbber.remove();
+  });
+  /*
   document.querySelector("main").innerHTML = "";
   document.querySelector("main").appendChild(node);
-  let game_response = await game.get(serverUrl);
-  document.querySelector("#games-list").querySelector("app-throbber").remove();
-  game_response.forEach(gameObject => {
-    let gameItem = createGameItem(gameObject, serverUrl, router);
-    document.querySelector("#games-list").appendChild(gameItem);
-  });
+  */
+  return node;
 }
 
 export { renderGamesPage };

@@ -68,21 +68,20 @@ async function createServerItem(serverUrl, router) {
   return serverItem;
 }
 
-async function renderServerPage(params, router) {
+function renderServerPage(params, router) {
   let node = document.getElementById("server-page").content.cloneNode(true);
   node.querySelector(".reload").addEventListener('click', () => router.go("/app/"));
-  document.querySelector("main").innerHTML = "";
-  document.querySelector("main").appendChild(node);
   if (params["error"]) {
     let toast = createToast(params["error"], "error");
-    document.querySelector("main").appendChild(toast);
+    node.appendChild(toast);
   }
+  let serverList = node.querySelector("#server-list");
   let serverUrls = getServerUrls();
   let promises = [];
   for (const url of serverUrls) {
     let serverId = serverUrlToId(url);
     let serverPromise = createServerItem(url, router).then((serverItem)=>{
-      document.querySelector("#server-list").appendChild(serverItem);
+      serverList.appendChild(serverItem);
     }).catch(()=>{
       //console.debug(`Server ${serverId} is unavailable`);
     });
@@ -91,6 +90,11 @@ async function renderServerPage(params, router) {
   Promise.allSettled(promises).then(()=>{
     document.querySelector("#server-list").parentNode.querySelector("app-throbber").remove();
   }).catch(()=>{});
+  /*
+  document.querySelector("main").innerHTML = "";
+  document.querySelector("main").appendChild(node);
+  */
+  return node;
 }
 
 export { renderServerPage, serverUrlToId, serverIdToUrl };

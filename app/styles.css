@@ -163,6 +163,23 @@ h2 {
   cursor: pointer;
 }
 
+.page-out {
+  width: 100%;
+  animation: flyout 0.3s, gone 9.7s 0.3s;
+  position: absolute;
+  pointer-events: none;
+}
+
+@keyframes flyout {
+  from {transform: scale(1); opacity: 1;}
+  to {transform: scale(1.2); opacity: 0;}
+}
+
+@keyframes gone {
+  from {opacity: 0;}
+  to {opacity: 0;}
+}
+
 
 /* Button */
 

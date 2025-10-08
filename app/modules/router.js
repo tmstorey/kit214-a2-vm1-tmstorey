@@ -25,7 +25,7 @@ class Router {
 
   renderRoute(){
     const path = segments(window.location.pathname);
-    let success = false;
+    let node = null;
     for (const route of Object.keys(this.routes)){
       let params = {};
       let routeSegments = segments(route);
@@ -46,19 +46,28 @@ class Router {
         }
       }
       if (!error) {
-        success = true;
-        this.routes[route](params, this);
+        node = this.routes[route](params, this);
         break;
       }
     }
-    if (!success) {
-      console.log("No routes found, returning home.")
-      renderServerPage({"error": "Not found: " + window.location.href}, this);
+    if (node == null) {
+      console.debug("No routes found, returning home.")
+      window.history.pushState({}, "", "/app");
+      node = renderServerPage({"error": "Not found: " + window.location.href}, this);
     }
+    let main = document.querySelector("main");
+    let sections = main.querySelectorAll("section");
+    for (const section of sections) {
+      section.classList.add("page-out");
+      setTimeout(()=>section.remove(), 500);
+    }
+    let section = document.createElement("section");
+    section.appendChild(node);
+    main.appendChild(section);
   }
 
   go(route) {
-    window.history.pushState({}, '', route);
+    window.history.pushState({}, "", route);
     this.renderRoute();
   }
 }
