@@ -230,12 +230,80 @@ function createButton(text, icon, slot, color) {
   return node;
 }
 
+function createDialogButton(dialog, text, icon, slot, color) {
+  let node = createButton(text, icon, slot, color);
+  node.addEventListener('click', () => dialog.open());
+  return node;
+}
+
 function createBackButton(url, router) {
   let node = document.createElement("app-button");
   node.textContent = " ";
   node.setAttribute("icon", "arrow-left");
   node.addEventListener('click', () => router.go(url));
   return node;
+}
+
+function createInfoDialog(info, heading) {
+  let node = document.getElementById("dialog-info").content.cloneNode(true);
+  let dialog = node.querySelector("app-dialog");
+  node.querySelector("button").addEventListener('click', () => dialog.close());
+  let title = createSlotElement("span", "title", heading);
+  let text = createSlotElement("pre", "fields", info);
+  dialog.append(title);
+  dialog.append(text);
+  return dialog;
+}
+
+function createEditDialog(editable, heading) {
+  let node = document.getElementById("dialog-edit").content.cloneNode(true);
+  let dialog = node.querySelector("app-dialog");
+  node.querySelector("button").addEventListener('click', () => dialog.close());
+  node.querySelector('input[type="submit"]').addEventListener('click', () => dialog.close());
+  let title = createSlotElement("span", "title", heading);
+  dialog.append(title);
+
+  let keys;
+  if (Array.isArray(editable)) {
+    keys = editable;
+  } else {
+    keys = Object.keys(editable);
+  }
+
+  for (const key of keys) {
+    let label = createSlotElement("label", "fields", key);
+    let input = createSlotElement("input", "fields", "");
+    let id = randomId();
+    input.setAttribute("id", id);
+    input.setAttribute("type", "text");
+    input.setAttribute("name", key);
+    if (!Array.isArray(editable)) {
+      input.value = editable[key];
+    }
+    label.htmlFor = id;
+    dialog.append(label);
+    dialog.append(input);
+  }
+
+  if (keys.length == 0) {
+    let placeholder = createSlotElement("em", "fields", "None");
+    dialog.append(placeholder);
+  }
+
+  return dialog;
+}
+
+function createDeleteDialog(name, heading) {
+  let node = document.getElementById("dialog-delete").content.cloneNode(true);
+  let dialog = node.querySelector("app-dialog");
+  node.querySelector("button").addEventListener('click', () => dialog.close());
+  node.querySelector('input[type="submit"]').addEventListener('click', () => dialog.close());
+  let content = `Are you sure you want to delete ${name}?`;
+  let title = createSlotElement("span", "title", heading);
+  let text = createSlotElement("span", "fields", content);
+  dialog.append(title);
+  dialog.append(text);
+  return dialog;
 }
 
 function createSlotElement(element, slot, text) {
@@ -254,5 +322,17 @@ function createToast(text, mode) {
   return node;
 }
 
+function errorToast(error, node) {
+  if (error) {
+    let toast = createToast(error, "error");
+    node.appendChild(toast);
+  }
+}
 
-export { Throbber, Dialog, ListItem, Header, Button, createButton, createBackButton, createSlotElement, createToast };
+
+export {
+  Throbber, Dialog, ListItem, Header, Button,
+  createButton, createDialogButton, createBackButton,
+  createInfoDialog, createEditDialog, createDeleteDialog,
+  createSlotElement, createToast, errorToast
+};

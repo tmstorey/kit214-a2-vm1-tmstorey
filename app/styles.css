@@ -233,10 +233,19 @@ dialog {
   padding-block: 1rem;
 }
 
+dialog h2 {
+  font-size: 1.3rem;
+}
+
+dialog .cluster {
+  justify-content: flex-end;
+}
+
 app-dialog input[type="text"] {
   border: transparent;
   border-bottom: 1px solid var(--color-dark);
   padding-bottom: 1px;
+  margin-block-end: 0.8rem;
   font-size: 1rem;
 }
 
@@ -246,23 +255,29 @@ app-dialog input[type="text"]:focus {
   padding-bottom: 0px;
 }
 
-dialog h2 {
-  font-size: 1.3rem;
+app-dialog label {
+  font-size: 0.8rem;
+  margin-block-end: 0.2rem;
 }
 
-dialog .cluster {
-  justify-content: flex-end;
-}
-
-dialog .button {
+app-dialog .button {
   color: var(--color-dark);
   border: none;
   align-items: initial;
+  padding-block: 0.4em;
 }
 
-dialog .button:focus {
+app-dialog .delete {
+  color: red;
+}
+
+app-dialog .button:focus {
   outline: none;
   text-decoration: underline #0088ff 2px;
+}
+
+app-dialog .delete:focus {
+  text-decoration: underline red 2px;
 }
 
 

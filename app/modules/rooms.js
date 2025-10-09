@@ -1,23 +1,25 @@
 
-import { game, room } from "./api.js";
-import { createButton, createBackButton, createSlotElement } from "./elements.js";
+import { game, room, gameroom } from "./api.js";
+import { createButton, createBackButton, createDialogButton, createInfoDialog, createEditDialog, createDeleteDialog, createSlotElement } from "./elements.js";
 import { serverIdToUrl } from "./servers.js";
 
-function createHeader(serverId, gameId, router) {
-  return node;
-}
 
-function createRoomItem(roomObject, serverUrl, router) {
+function createRoomItem(roomObject, router) {
   let roomItem = document.createElement("list-item");
   let roomTitle = createSlotElement("span", "title", roomObject["id"]);
   roomItem.append(roomTitle);
-  let deleteButton = createButton("Delete", "trash", "buttons", "red");
-  let infoButton = createButton("GET info", "info", "buttons");
+
+  let infoDialog = createInfoDialog(JSON.stringify(roomObject, null, 2), "Room Info");
+  document.querySelector("main").append(infoDialog);
+
+  let deleteDialog = createDeleteDialog(`room "${roomObject["id"]}"`, "Delete Room");
+  document.querySelector("main").append(deleteDialog);
+
+  let deleteButton = createDialogButton(deleteDialog, "Delete", "trash", "buttons", "red");
+  let infoButton = createDialogButton(infoDialog, "GET info", "info", "buttons");
   let joinButton = createButton("Join Room", "🎮", "buttons", "rebeccapurple");
-  infoButton.addEventListener('click', async () => {
-    game.get(serverUrl, roomObject["gameId"], roomObject["id"]).then(console.log);
-  });
   joinButton.addEventListener('click', () => router.go(`${roomObject["id"]}`));
+
   roomItem.append(deleteButton);
   roomItem.append(infoButton);
   roomItem.append(joinButton);
@@ -34,8 +36,19 @@ function renderRoomsPage(params, router) {
   let button = createBackButton(`/app/${serverId}/`, router);
   let h1 =  document.createElement("h1");
   h1.textContent = "Rooms for ";
-  game.get(serverIdToUrl(serverId), gameId).then((gameObject)=>{
+  game.get(serverIdToUrl(serverId), gameId).then(async (gameObject)=>{
     h1.textContent = "Rooms for " + gameObject["title"];
+    let response = await gameroom.settings(gameObject["url"]);
+    let settings = {};
+    for (const setting of response) {
+      settings[setting["name"]] = setting["defaultValue"];
+    }
+    let addDialog = createEditDialog(
+      settings,
+      `New ${gameObject["title"]} Room Settings`
+    );
+    header.querySelector(".create-room").addEventListener('click', () => addDialog.open());
+    document.querySelector("main").append(addDialog);
   });
   header.appendChild(button);
   header.appendChild(h1);
@@ -44,7 +57,7 @@ function renderRoomsPage(params, router) {
   let throbber = node.querySelector("app-throbber");
   room.get(serverUrl, gameId).then((rooms)=>{
     for (const room of rooms){
-      let item = createRoomItem(room, serverUrl, router);
+      let item = createRoomItem(room, router);
       roomList.appendChild(item);
     }
     throbber.remove();

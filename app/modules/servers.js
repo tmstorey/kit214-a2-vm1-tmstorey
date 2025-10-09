@@ -1,6 +1,6 @@
 
 import { info } from "./api.js";
-import { createSlotElement, createToast } from "./elements.js";
+import { createEditDialog, createSlotElement, errorToast } from "./elements.js";
 import { renderGamesPage } from "./games.js";
 
 
@@ -71,10 +71,18 @@ async function createServerItem(serverUrl, router) {
 function renderServerPage(params, router) {
   let node = document.getElementById("server-page").content.cloneNode(true);
   node.querySelector(".reload").addEventListener('click', () => router.go("/app/"));
-  if (params["error"]) {
-    let toast = createToast(params["error"], "error");
-    node.appendChild(toast);
-  }
+
+  errorToast(params["error"], node);
+
+  let x_api_key = localStorage.getItem("x-api-key");
+  x_api_key = x_api_key ? x_api_key : "";
+  let apiKeyDialog = createEditDialog(
+    {"Key": x_api_key},
+    "Set API Key"
+  );
+  node.querySelector(".api-key").addEventListener('click', () => apiKeyDialog.open());
+  setTimeout(()=>document.querySelector("main").append(apiKeyDialog), 100);
+
   let serverList = node.querySelector("#server-list");
   let serverUrls = getServerUrls();
   let promises = [];
@@ -90,6 +98,7 @@ function renderServerPage(params, router) {
   Promise.allSettled(promises).then(()=>{
     document.querySelector("#server-list").parentNode.querySelector("app-throbber").remove();
   }).catch(()=>{});
+  //setTimeout(()=>{}, 100);
   return node;
 }
 

@@ -57,7 +57,14 @@ class Router {
       window.history.pushState({}, "", "/app");
       node = renderServerPage({"error": "Not found: " + window.location.href}, this);
     }
+
     let main = document.querySelector("main");
+    
+    let dialogs = main.querySelectorAll("app-dialog");
+    for (const dialog of dialogs) {
+      dialog.remove();
+    }
+
     let sections = main.querySelectorAll("section");
     for (const section of sections) {
       section.classList.add("page-out");

@@ -88,13 +88,27 @@
         <form method="dialog" class="stack">
           <slot name="fields"></slot>
           <div class="cluster">
-            <slot name="buttons">
-              <button class="button" value="Cancel">Cancel</button>
-              <input type="submit" class="button" value="Save">
-            </slot>
+            <slot name="buttons"></slot>
           </div>
         </form>
       </dialog>
+    </template>
+    <template id="dialog-info">
+      <app-dialog>
+        <button slot="buttons" class="button" value="Close">Close</button>
+      </app-dialog>
+    </template>
+    <template id="dialog-edit">
+      <app-dialog>
+        <button slot="buttons" class="button" value="Cancel">Cancel</button>
+        <input slot="buttons" type="submit" class="button" value="Save">
+      </app-dialog>
+    </template>
+    <template id="dialog-delete">
+      <app-dialog>
+        <button slot="buttons" class="button" value="Cancel">Cancel</button>
+        <input slot="buttons" type="submit" class="button delete" value="Delete">
+      </app-dialog>
     </template>
     <template id="app-header">
       <link href="/app/styles.css" rel="stylesheet">

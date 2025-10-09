@@ -151,6 +151,11 @@ const gameroom = {
     let endpoint = `/room/${roomId}/tick`;
     return api.getFast(baseUrl, endpoint);
   },
+
+  async settings(baseUrl) {
+    let endpoint = `/settings`;
+    return api.getFast(baseUrl, endpoint);
+  },
 };
 
 export { info, joke, game, room, player, gameroom };
