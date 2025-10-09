@@ -1,4 +1,6 @@
 
+import { isDarkMode } from "./darkmode.js";
+
 function getNode(templateId) {
   const template = document.getElementById(templateId).content;
   let node = template.cloneNode(true);
@@ -61,7 +63,11 @@ class Dialog extends HTMLElement {
   }
 
   render() {
-    renderTemplate(this, "app-dialog");
+    let node = getNode("app-dialog");
+    if (isDarkMode()) {
+      node.querySelector("dialog").classList.add("dark-mode");
+    }
+    renderNode(this, node)
   }
 
   open() {
@@ -149,6 +155,9 @@ class Toast extends HTMLElement {
     let success = this.getAttribute("success");
     if (success) {
       node.querySelector(".toast").classList.add("success");
+    }
+    if (isDarkMode()) {
+      node.querySelector(".toast").classList.add("dark-mode");
     }
     renderNode(this, node)
   }
@@ -322,10 +331,10 @@ function createToast(text, mode) {
   return node;
 }
 
-function errorToast(error, node) {
+function errorToast(error) {
   if (error) {
     let toast = createToast(error, "error");
-    node.appendChild(toast);
+    document.querySelector("body").appendChild(toast);
   }
 }
 

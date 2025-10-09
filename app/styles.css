@@ -181,6 +181,11 @@ h2 {
   to {opacity: 0;}
 }
 
+main {
+  overflow: hidden;
+  position: relative;
+}
+
 
 /* Button */
 
@@ -295,6 +300,7 @@ app-dialog .delete:focus {
   width: 100vw;
   position: fixed;
   inset-block-end: 0%;
+  bottom: 0px;
   padding: 0.8rem;
   text-align: center;
   color: var(--color-light);
@@ -324,6 +330,53 @@ app-dialog .delete:focus {
 
 .toast.success {
   background-color: #6d6;
+}
+
+/* Dark mode */
+
+main {
+  transition: color 0.3s ease, background-color 0.3s ease, filter 0.3s ease;
+  min-height: 100vh;
+}
+
+main.dark-mode {
+  background-color: var(--color-dark);
+  color: var(--color-light);
+  filter: saturate(0.5) brightness(0.95);
+}
+
+main.dark-mode app-throbber {
+  filter: invert();
+}
+
+dialog.dark-mode {
+  background-color: var(--color-dark);
+  color: var(--color-light);
+}
+
+main.dark-mode input[type="text"] {
+  background-color: var(--color-dark);
+  color: var(--color-light);
+}
+
+main.dark-mode input[type="text"]:not(:focus) {
+  border-bottom: 1px solid var(--color-light);
+}
+
+main.dark-mode app-dialog .button {
+  color: var(--color-light);
+}
+
+.toast.error.dark-mode {
+  background-color: #322;
+}
+
+.toast.success.dark-mode {
+  background-color: #232;
+}
+
+main.dark-mode canvas {
+  background-color: #222;
 }
 
 /* Canvas */

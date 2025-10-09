@@ -3,6 +3,8 @@ import { renderServerPage } from "./servers.js";
 import { renderGamesPage } from "./games.js";
 import { renderRoomsPage } from "./rooms.js";
 import { renderGameroomPage } from "./gameroom.js";
+import { setupDarkMode } from "./darkmode.js";
+
 
 function segments(path) {
   if (path.startsWith("/")) {
@@ -54,8 +56,8 @@ class Router {
     }
     if (node == null) {
       console.debug("No routes found, returning home.")
-      window.history.pushState({}, "", "/app");
       node = renderServerPage({"error": "Not found: " + window.location.href}, this);
+      window.history.pushState({}, "", "/app");
     }
 
     let main = document.querySelector("main");
@@ -64,6 +66,9 @@ class Router {
     for (const dialog of dialogs) {
       dialog.remove();
     }
+
+    let darkModeButton = node.querySelector(".dark-mode");
+    setupDarkMode(darkModeButton);
 
     let sections = main.querySelectorAll("section");
     for (const section of sections) {

@@ -72,7 +72,7 @@ function renderServerPage(params, router) {
   let node = document.getElementById("server-page").content.cloneNode(true);
   node.querySelector(".reload").addEventListener('click', () => router.go("/app/"));
 
-  errorToast(params["error"], node);
+  errorToast(params["error"]);
 
   let x_api_key = localStorage.getItem("x-api-key");
   x_api_key = x_api_key ? x_api_key : "";

@@ -54,7 +54,7 @@ function renderGamesPage(params, router) {
   node.querySelector(".joke").addEventListener('click', async () => {
     let joke_response = await joke(serverUrl);
     let toast = createToast(joke_response["message"], "success");
-    document.querySelector("main").appendChild(toast);
+    document.querySelector("body").appendChild(toast);
   });
 
   let addDialog = createEditDialog(
