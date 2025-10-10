@@ -62,6 +62,7 @@ async function setupCanvas(url, roomId, fps) {
         rendered = true;
       } else {
         let deltaTime = timestamp - lastFrame;
+        lastFrame = timestamp;
         frameTime += deltaTime;
         if (frameTime >= frameMs) {
           frameTime = frameTime % frameMs;
