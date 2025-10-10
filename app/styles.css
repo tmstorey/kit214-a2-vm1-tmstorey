@@ -375,10 +375,6 @@ main.dark-mode app-dialog .button {
   background-color: #232;
 }
 
-main.dark-mode canvas {
-  background-color: #222;
-}
-
 /* Canvas */
 
 canvas {
@@ -386,5 +382,7 @@ canvas {
   height: calc(100vh - 8.8rem);
   margin: 1rem;
   background-color: #ddd;
+  min-width: 400px;
+  min-height: 400px;
 }
 
