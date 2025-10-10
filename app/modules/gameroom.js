@@ -46,6 +46,7 @@ async function setupCanvas(url, roomId, fps) {
   const {width, height} = resizeCanvas();
   let gameState = await gameroom.state(url, roomId, width, height);
   await loadImages(gameState);
+  fps = Math.max(fps, 60);
   let frameMs = 1000 / fps;
   let frameTime = 0;
   let lastFrame = 0;
@@ -72,7 +73,8 @@ async function setupCanvas(url, roomId, fps) {
       }
       requestAnimationFrame(tick);
       if (rendered) {
-        gameroom.tick(url, roomId, width, height).then((nextState)=>{
+        gameroom.tick(url, roomId, width, height).then(async (nextState)=>{
+          await loadImages(nextState);
           let now = performance.now();
           if (now > lastState) {
             lastState = now;
@@ -88,7 +90,6 @@ async function setupCanvas(url, roomId, fps) {
 
 async function loadImages(gameState) {
   let imgPromises = [];
-  let imgs = [];
   for (const obj of gameState) {
     let src = obj["image"];
     if (src) {
@@ -97,12 +98,11 @@ async function loadImages(gameState) {
         img.src = src;
         let promise = new Promise((resolve) => img.addEventListener("load", resolve));
         imgPromises.push(promise);
-        imgs[src] = img;
+        imageCache[src] = img;
       }
     }
   }
   await Promise.allSettled(imgPromises);
-  imageCache = { ...imageCache, ...imgs };
 }
 
 function resizeCanvas() {
