@@ -133,8 +133,8 @@ const player = {
 };
 
 const gameroom = {
-  async state(baseUrl, roomId) {
-    let endpoint = `/room/${roomId}/state`;
+  async state(baseUrl, roomId, width, height) {
+    let endpoint = `/room/${roomId}/state?width=${width}&height=${height}`;
     return api.getFast(baseUrl, endpoint);
   },
   
@@ -147,8 +147,8 @@ const gameroom = {
     }
   },
 
-  async tick(baseUrl, roomId) {
-    let endpoint = `/room/${roomId}/tick`;
+  async tick(baseUrl, roomId, width, height) {
+    let endpoint = `/room/${roomId}/tick?width=${width}&height=${height}`;
     return api.getFast(baseUrl, endpoint);
   },
 

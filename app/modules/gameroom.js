@@ -43,7 +43,8 @@ function renderGameroomPage(params, router) {
 
 async function setupCanvas(url, roomId, fps) {
   await roboto.load();
-  let gameState = await gameroom.state(url, roomId);
+  const {width, height} = resizeCanvas();
+  let gameState = await gameroom.state(url, roomId, width, height);
   await loadImages(gameState);
   let frameMs = 1000 / fps;
   let frameTime = 0;
@@ -54,25 +55,30 @@ async function setupCanvas(url, roomId, fps) {
     if (document.querySelector("#canvas") == null){
       imageCache = {};
     } else {
-      resizeCanvas();
+      let rendered = false;
+      const {width, height} = resizeCanvas();
       if (fps == 60) {
         renderToCanvas(gameState);
+        rendered = true;
       } else {
         let deltaTime = timestamp - lastFrame;
         frameTime += deltaTime;
         if (frameTime >= frameMs) {
           frameTime = frameTime % frameMs;
           renderToCanvas(gameState);
+          rendered = true;
         }
       }
       requestAnimationFrame(tick);
-      gameroom.tick(url, roomId).then((nextState)=>{
-        let now = performance.now();
-        if (now > lastState) {
-          lastState = now;
-          gameState = nextState;
-        }
-      }).catch(()=>{});
+      if (rendered) {
+        gameroom.tick(url, roomId, width, height).then((nextState)=>{
+          let now = performance.now();
+          if (now > lastState) {
+            lastState = now;
+            gameState = nextState;
+          }
+        }).catch(()=>{});
+      }
     }
   }
   
@@ -108,7 +114,7 @@ function resizeCanvas() {
     canvas.width = canvasWidth;
     canvas.height = canvasHeight;
   }
-  return [canvas.width, canvas.height];
+  return { width: canvasWidth, height: canvasHeight };
 }
 
 function fillColor(color) {
