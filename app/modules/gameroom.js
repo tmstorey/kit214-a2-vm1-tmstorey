@@ -7,7 +7,6 @@ import { hex } from "./hexcolor.js";
 
 const TAU = Math.PI * 2;
 const roboto = new FontFace("Roboto", "url(https://fonts.gstatic.com/s/roboto/v49/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2)");
-let tickInterval = null;
 let imageCache = {};
 
 let canvasWidth = 0;
@@ -46,7 +45,38 @@ async function setupCanvas(url, roomId, fps) {
   await roboto.load();
   let gameState = await gameroom.state(url, roomId);
   await loadImages(gameState);
-  renderToCanvas(gameState);
+  let frameMs = 1000 / fps;
+  let frameTime = 0;
+  let lastFrame = 0;
+  let lastState = 0;
+
+  function tick(timestamp) {
+    if (document.querySelector("#canvas") == null){
+      imageCache = {};
+    } else {
+      resizeCanvas();
+      if (fps == 60) {
+        renderToCanvas(gameState);
+      } else {
+        let deltaTime = timestamp - lastFrame;
+        frameTime += deltaTime;
+        if (frameTime >= frameMs) {
+          frameTime = frameTime % frameMs;
+          renderToCanvas(gameState);
+        }
+      }
+      requestAnimationFrame(tick);
+      gameroom.tick(url, roomId).then((nextState)=>{
+        let now = performance.now();
+        if (now > lastState) {
+          lastState = now;
+          gameState = nextState;
+        }
+      }).catch(()=>{});
+    }
+  }
+  
+  requestAnimationFrame(tick);
 }
 
 async function loadImages(gameState) {
@@ -97,10 +127,51 @@ function fillColor(color) {
   }
 }
 
+function textAlignment(textAlign, height, width, textHeight, charWidth) {
+  if (textAlign == null) {
+    textAlign = "";
+  }
+  if (height == null) {
+    height = 0;
+  }
+  if (width == null) {
+    width = 0;
+  }
+  if (textHeight == null) {
+    textHeight = 0;
+  }
+
+  let alignment = {"align": "start", "yOffset": textHeight, "xOffset": 0};
+  textAlign = textAlign.toLowerCase();
+
+  if (textAlign.includes("center")) {
+    alignment["align"] = "center";
+    alignment["yOffset"] = Math.round(height/2) + Math.round(textHeight/2);
+    alignment["xOffset"] = Math.max(Math.round(width/2), charWidth);
+  }
+  if (textAlign.includes("left")) {
+    alignment["align"] = "left";
+    alignment["xOffset"] = 0;
+  }
+  if (textAlign.includes("right")) {
+    alignment["align"] = "right";
+    alignment["xOffset"] = width;
+  }
+  if (textAlign.includes("top")) {
+    alignment["yOffset"] = textHeight;
+  }
+  if (textAlign.includes("bottom")) {
+    alignment["yOffset"] = height - Math.round(textHeight/2);
+  }
+  return alignment;
+}
+
 function renderToCanvas(gameState) {
-  resizeCanvas();
   const canvas = document.querySelector("#canvas");
   const ctx = canvas.getContext("2d");
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
   for (const obj of gameState) {
     let x = obj["x"];
     let y = obj["y"];
@@ -164,10 +235,17 @@ function renderToCanvas(gameState) {
       if (textColor) {
         ctx.fillStyle = textColor;
       }
-      // TODO: alignment
-      ctx.fillText(text, x, y);
+      let measurements = ctx.measureText(text);
+      let textHeight = measurements.fontBoundingBoxAscent;
+      let textWidth = Math.max(width, Math.ceil(measurements.width));
+      let charWidth = Math.ceil(ctx.measureText("x").width / 2);
+      let {align, yOffset, xOffset} = textAlignment(textAlign, height, width, textHeight, charWidth);
+      ctx.textAlign = align;
+      let text_x = x + xOffset;
+      let text_y = y + yOffset;
+      ctx.fillText(text, text_x, text_y, textWidth);
       ctx.restore();
-      console.debug(`drew text: ${[x, y, textColor, fontSize, text].join(", ")}`);
+      console.debug(`drew text: ${[x, y, text_x, text_y, width, textWidth, textColor, fontSize, textAlign, text].join(", ")}`);
     }
   }
 }
