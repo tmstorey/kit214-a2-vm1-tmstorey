@@ -1,6 +1,6 @@
 
 import { game, room, gameroom } from "./api.js";
-import { createButton, createBackButton, createDialogButton, createInfoDialog, createEditDialog, createDeleteDialog, createSlotElement } from "./elements.js";
+import { createButton, createBackButton, createDialogButton, createInfoDialog, createEditDialog, createDeleteDialog, createSlotElement, errorToast } from "./elements.js";
 import { serverIdToUrl } from "./servers.js";
 
 
@@ -45,7 +45,13 @@ function renderRoomsPage(params, router) {
     }
     let addDialog = createEditDialog(
       settings,
-      `New ${gameObject["title"]} Room Settings`
+      `New ${gameObject["title"]} Room Settings`,
+      (_, values)=>{
+        room.post(serverUrl, gameId, values).then(async (response)=>{
+          response = await response.json();
+          errorToast(response["error"]);
+        });
+      }
     );
     header.querySelector(".create-room").addEventListener('click', () => addDialog.open());
     document.querySelector("main").append(addDialog);

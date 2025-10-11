@@ -3,7 +3,9 @@ import { renderServerPage } from "./servers.js";
 import { renderGamesPage } from "./games.js";
 import { renderRoomsPage } from "./rooms.js";
 import { renderGameroomPage } from "./gameroom.js";
+import { renderInputPage } from "./input.js";
 import { setupDarkMode } from "./darkmode.js";
+import { successToast, errorToast } from "./elements.js";
 
 
 function segments(path) {
@@ -23,6 +25,7 @@ class Router {
       "/app/:serverId": renderGamesPage, 
       "/app/:serverId/rooms/:gameId": renderRoomsPage,
       "/app/:serverId/rooms/:gameId/:roomId": renderGameroomPage,
+      "/app/:serverId/rooms/:gameId/:roomId/input": renderInputPage,
     };
     window.addEventListener("popstate", (_event) => {this.renderRoute();});
   }
@@ -56,7 +59,8 @@ class Router {
     }
     if (node == null) {
       console.debug("No routes found, returning home.")
-      node = renderServerPage({"error": "Not found: " + window.location.href}, this);
+      node = renderServerPage({}, this);
+      errorToast("Not found: " + window.location.href);
       window.history.pushState({}, "", "/app");
     }
 
@@ -80,9 +84,13 @@ class Router {
     main.appendChild(section);
   }
 
-  go(route) {
+  go(route, params) {
     window.history.pushState({}, "", route);
     this.renderRoute();
+    if (params) {
+      errorToast(params["error"]);
+      successToast(params["success"]);
+    }
   }
 }
 

@@ -65,11 +65,11 @@ function renderGamesPage(params, router) {
   
   let gamesList = node.querySelector("#games-list");
   let throbber = node.querySelector("app-throbber");
-  game.get(serverUrl).then((game_response)=>{
-    game_response.forEach(gameObject => {
+  game.get(serverUrl).then((gameResponse)=>{
+    for (const gameObject of gameResponse) {
       let gameItem = createGameItem(gameObject, router);
       gamesList.appendChild(gameItem);
-    });
+    }
     document.querySelector("main").append(addDialog);
     throbber.remove();
   });

@@ -5,12 +5,14 @@ function isDarkMode() {
 }
 
 function setupDarkMode(button) {
-  let main = document.querySelector("main");
-  button.addEventListener('click', () => {
-    toggleDarkMode();
+  if (button) {
+    let main = document.querySelector("main");
+    button.addEventListener('click', () => {
+      toggleDarkMode();
+      setDarkMode(button);
+    });
     setDarkMode(button);
-  });
-  setDarkMode(button);
+  }
 }
 
 function toggleDarkMode() {

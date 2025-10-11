@@ -264,11 +264,10 @@ function createInfoDialog(info, heading) {
   return dialog;
 }
 
-function createEditDialog(editable, heading) {
+function createEditDialog(editable, heading, callback) {
   let node = document.getElementById("dialog-edit").content.cloneNode(true);
   let dialog = node.querySelector("app-dialog");
   node.querySelector("button").addEventListener('click', () => dialog.close());
-  node.querySelector('input[type="submit"]').addEventListener('click', () => dialog.close());
   let title = createSlotElement("span", "title", heading);
   dialog.append(title);
 
@@ -299,14 +298,32 @@ function createEditDialog(editable, heading) {
     dialog.append(placeholder);
   }
 
+  node.querySelector('input[type="submit"]').addEventListener('click', (event) => {
+    if (callback) {
+      let inputs = dialog.querySelectorAll('input[type="text"]');
+      let values = {};
+      for (const input of inputs) {
+        let name = input.getAttribute("name");
+        values[name] = input.value;
+      }
+      callback(event, values);
+    }
+    dialog.close();
+  });
+
   return dialog;
 }
 
-function createDeleteDialog(name, heading) {
+function createDeleteDialog(name, heading, callback) {
   let node = document.getElementById("dialog-delete").content.cloneNode(true);
   let dialog = node.querySelector("app-dialog");
   node.querySelector("button").addEventListener('click', () => dialog.close());
-  node.querySelector('input[type="submit"]').addEventListener('click', () => dialog.close());
+  node.querySelector('input[type="submit"]').addEventListener('click', (event) => {
+    if (callback) {
+      callback(event);
+    }
+    dialog.close();
+  });
   let content = `Are you sure you want to delete ${name}?`;
   let title = createSlotElement("span", "title", heading);
   let text = createSlotElement("span", "fields", content);
@@ -338,10 +355,17 @@ function errorToast(error) {
   }
 }
 
+function successToast(success) {
+  if (success) {
+    let toast = createToast(success, "success");
+    document.querySelector("body").appendChild(toast);
+  }
+}
+
 
 export {
   Throbber, Dialog, ListItem, Header, Button,
   createButton, createDialogButton, createBackButton,
   createInfoDialog, createEditDialog, createDeleteDialog,
-  createSlotElement, createToast, errorToast
+  createSlotElement, createToast, errorToast, successToast
 };

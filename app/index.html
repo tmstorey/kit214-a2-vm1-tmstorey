@@ -6,7 +6,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300..400&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Emoji&text=🔅☕🎮&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Emoji&text=🔅☕🎮🛡️&display=swap" rel="stylesheet">
     <link href="/app/styles.css" rel="stylesheet">
     <link rel="icon" href="/app/favicon.ico">
     <script src="https://unpkg.com/@bitjson/qr-code@1.0.2/dist/qr-code.js"></script>
@@ -66,6 +66,21 @@
           </qr-code>
         </a>
       </div>
+    </template>
+    <template id="input-page">
+      <app-header>
+        <app-button class="dark-mode" slot="buttons" icon="moon">Dark mode</app-button>
+        <app-button class="leave-room" slot="buttons" icon="signout">Leave</app-button>
+      </app-header>
+      <div class="center">
+        <div id="input-list"></div>
+        <app-throbber></app-throbber>
+      </div>
+      <app-dialog>
+        <span slot="title">Enter your name</span>
+        <input id="username" slot="fields" type="text" placeholder="Name">
+        <input slot="buttons" type="submit" class="button" value="Ok">
+      </app-dialog>
     </template>
     <template id="list-item">
       <link href="/app/styles.css" rel="stylesheet">

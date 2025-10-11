@@ -10,32 +10,40 @@ async function fetchAPI(baseUrl, endpoint, timeout, use_key, options = {}) {
   let id = setTimeout(() => abort.abort(), timeout);
   let response = await fetch(url, {
     ...options,
-    headers: api_headers,
+    headers: { 
+      ...api_headers,
+      ...options["headers"],
+    },
     signal: abort.signal  
   });
   clearTimeout(id);
-  return response.json();
+  return response;
 }
 
 const api = {
   timeout: 5000,
 
   async get(baseUrl, endpoint) {
-    return fetchAPI(baseUrl, endpoint, this.timeout, true);
+    let response = await fetchAPI(baseUrl, endpoint, this.timeout, true);
+    return response.json();
   },
 
   async getFast(baseUrl, endpoint) {
-    return fetchAPI(baseUrl, endpoint, 1000, false);
+    let response = await fetchAPI(baseUrl, endpoint, 1000, false);
+    return response.json();
+  },
+
+  async getRaw(baseUrl, endpoint) {
+    return fetchAPI(baseUrl, endpoint, this.timeout, true);
   },
 
   async post(baseUrl, endpoint, postObject) {
-    return this.postString(baseUrl, endpoint, JSON.stringify(postObject))
-  },
-
-  async postString(baseUrl, endpoint, string) {
     let options = {
       method: "post",
-      body: string
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(postObject)
     };
     return fetchAPI(baseUrl, endpoint, this.timeout, true, options);
   },
@@ -43,7 +51,10 @@ const api = {
   async postFast(baseUrl, endpoint, postObject) {
     let options = {
       method: "post",
-      body: string
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(postObject)
     };
     return fetchAPI(baseUrl, endpoint, 1000, false, options);
   },
@@ -51,6 +62,9 @@ const api = {
   async put(baseUrl, endpoint, putObject) {
     let options = {
       method: "put",
+      headers: {
+        'Content-Type': 'application/json'
+      },
       body: JSON.stringify(putObject)
     };
     return fetchAPI(baseUrl, endpoint, this.timeout, true, options);
@@ -104,9 +118,9 @@ const room = {
     return api.get(baseUrl, endpoint);
   },
   
-  async post(baseUrl, gameId, roomObject) {
+  async post(baseUrl, gameId, settingsObject) {
     let endpoint = `/game/${gameId}/room`;
-    return api.post(baseUrl, endpoint, roomObject);
+    return api.post(baseUrl, endpoint, settingsObject);
   },
   
   async delete(baseUrl, gameId, roomId) {
@@ -122,8 +136,8 @@ const player = {
   },
   
   async post(baseUrl, gameId, roomId, playerName) {
-    let endpoint = `/game/${gameId}/room/${roomId}/player/`;
-    return api.postString(baseUrl, endpoint, playerName);
+    let endpoint = `/game/${gameId}/room/${roomId}/player`;
+    return api.post(baseUrl, endpoint, { name: playerName });
   },
   
   async delete(baseUrl, gameId, roomId, playerName) {
@@ -140,8 +154,11 @@ const gameroom = {
   
   async input(baseUrl, roomId, inputObject) {
     let endpoint = `/room/${roomId}/input`;
-    if (inputObject){
+    if (inputObject && inputObject["input"]){
       return api.postFast(baseUrl, endpoint, inputObject);
+    } else if(inputObject && inputObject["name"]) {
+      endpoint = `${endpoint}?name=${inputObject["name"]}`
+      return api.getFast(baseUrl, endpoint);
     } else {
       return api.getFast(baseUrl, endpoint);
     }
@@ -158,4 +175,4 @@ const gameroom = {
   },
 };
 
-export { info, joke, game, room, player, gameroom };
+export { api, info, joke, game, room, player, gameroom };
