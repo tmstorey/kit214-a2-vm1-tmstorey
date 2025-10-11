@@ -48,13 +48,17 @@ function renderGameroomPage(params, router) {
   return node;
 }
 
-async function setupCanvas(url, roomId, fps) {
+async function setupCanvas(url, roomId, frameMs) {
   await roboto.load();
   const {width, height} = resizeCanvas();
   let gameState = await gameroom.state(url, roomId, width, height);
   await loadImages(gameState);
-  fps = Math.min(fps, 60);
-  let frameMs = 1000 / fps;
+
+  if (frameMs === undefined || frameMs < 16) {
+    renderToCanvas(gameState);
+    return;
+  }
+
   let frameTime = 0;
   let lastFrame = 0;
   let lastState = 0;
@@ -65,7 +69,7 @@ async function setupCanvas(url, roomId, fps) {
     } else {
       let rendered = false;
       const {width, height} = resizeCanvas();
-      if (fps == 60) {
+      if (frameMs == 16) {
         renderToCanvas(gameState);
         rendered = true;
       } else {

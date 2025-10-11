@@ -34,20 +34,79 @@ function renderInputPage(params, router) {
 
     let leaveRoom = header.querySelector(".leave-room");
     leaveRoom.addEventListener('click', async () => {
-      await player.delete(serverUrl, gameId, roomId, playerName);
+      await player.delete(serverUrl, gameId, roomId, username);
       router.go(
         `/app/${serverId}/rooms/${gameId}/`,
         {success: `Left ${gameObject["title"]} room ${roomId}. Thanks for playing!`}
       );
     });
 
-    let response = await player.post(serverUrl, gameId, roomId, username);
-    let playerName = response.json()["playerId"];
-    let input = await gameroom.input(gameObject["url"], roomId, {name: playerName}).then(console.log);
+    await player.post(serverUrl, gameId, roomId, username);
+    await setupInputs(gameObject["url"], roomId, username, gameObject["tickRate"])
     throbber.remove();
   });
 
   return node;
+}
+
+async function setupInputs(url, roomId, username, frameMs) {
+  let inputs = await gameroom.input(url, roomId, {name: username});
+  let inputList = document.querySelector("#input-list");
+
+  let pressed = [];
+  function keyboardListener(e) {
+    if (e.type == "keydown"){
+      pressed.push(e.key);
+    }
+    if (e.type == "keyup"){
+      pressed = pressed.filter((key) => key == e.key);
+    }
+  }
+  document.addEventListener("keydown", keyboardListener);
+  document.addEventListener("keyup", keyboardListener);
+
+  if (frameMs === undefined || frameMs < 16) {
+    frameMs = 1000;
+  }
+  let frameTime = 0;
+  let lastFrame = 0;
+
+  async function tick(timestamp) {
+    if (document.querySelector("#input-list") == null) {
+      document.removeEventListener("keydown", keyboardListener);
+      document.removeEventListener("keyup", keyboardListener);
+      return;
+    }
+    let deltaTime = timestamp - lastFrame;
+    lastFrame = timestamp;
+    frameTime += deltaTime;
+    if (frameTime >= frameMs) {
+      frameTime = frameTime % frameMs;
+      inputList.innerHTML= "";
+      for (const input of inputs) {
+        if (input["iconUrl"].startsWith("http://example.com/")) {
+          input["iconUrl"] = input["iconUrl"].replace("http://example.com/", "arrow-").replace("up", "top").replace(".png", "")
+        }
+        let button = createButton(input["text"], input["iconUrl"], "", "rebeccapurple");
+        button.setAttribute("large", "true");
+        button.addEventListener('click', () => {
+          gameroom.input(url, roomId, {"name": username, "input": input["text"]});
+        });
+        if (input["disabled"]) {
+          button.setAttribute("disabled", "true");
+        }
+        inputList.append(button);
+        if (input["key"] && pressed.includes(input["key"])) {
+          gameroom.input(url, roomId, {"name": username, "input": input["text"]});
+        }
+      }
+      inputs = await gameroom.input(url, roomId, {name: username});
+    }
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+  return;
 }
 
 export { renderInputPage };

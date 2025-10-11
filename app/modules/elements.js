@@ -165,7 +165,7 @@ class Toast extends HTMLElement {
 
 
 class Button extends HTMLElement {
-  static observedAttributes = ["icon", "color"];
+  static observedAttributes = ["icon", "color", "large", "disabled"];
 
   constructor() {
     super();
@@ -185,6 +185,12 @@ class Button extends HTMLElement {
     if (icon) {
       if (/^[a-z\-]*$/.test(icon)) {
         node.querySelector("use").setAttribute("xlink:href","/app/bytesize-symbols.min.svg#i-"+icon);
+      } else if (icon.startsWith("http")) {
+        node.querySelector("svg").remove();
+        let img = document.createElement("img");
+        img.setAttribute("src", icon);
+        img.setAttribute("class", "button-image");
+        node.querySelector('[name="icon"]').prepend(img);
       } else {
         node.querySelector("svg").remove();
         let span = document.createElement("span");
@@ -195,11 +201,25 @@ class Button extends HTMLElement {
     } else {
       node.querySelector("svg").remove();
     }
+    
+    let large = this.getAttribute("large");
+    if (large == "true") {
+      node.querySelector("button").classList.add("class", "large");
+    }
+    
+    let disabled = this.getAttribute("disabled");
+    if (disabled == "true") {
+      node.querySelector("button").disabled = true;
+    } else {
+      node.querySelector("button").disabled = false;
+    }
+
     if (this.shadowRoot) {
       this.shadowRoot.innerHTML = "";
     } else {
       this.attachShadow({ mode: "open" });
     }
+
     let color = this.getAttribute("color");
     if (color) {
       const sheet = new CSSStyleSheet();
