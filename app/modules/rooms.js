@@ -18,7 +18,7 @@ function createRoomItem(roomObject, router) {
   let deleteButton = createDialogButton(deleteDialog, "Delete", "trash", "buttons", "red");
   let infoButton = createDialogButton(infoDialog, "GET info", "info", "buttons");
   let joinButton = createButton("Join Room", "🎮", "buttons", "rebeccapurple");
-  joinButton.addEventListener('click', () => router.go(`${roomObject["id"]}`));
+  joinButton.addEventListener('click', () => router.go(`${roomObject["id"]}/`));
 
   roomItem.append(deleteButton);
   roomItem.append(infoButton);

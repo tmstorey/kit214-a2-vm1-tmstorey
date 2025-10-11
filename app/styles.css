@@ -378,11 +378,32 @@ main.dark-mode app-dialog .button {
 /* Canvas */
 
 canvas {
-  width: calc(100% - 2rem);
+  width: 100%;
   height: calc(100vh - 8.8rem);
-  margin: 1rem;
   background-color: #e0e0e0;
   min-width: 400px;
   min-height: 400px;
 }
 
+#canvas-container {
+  position: relative;
+  margin: 1rem;
+  width: calc(100% - 2rem);
+}
+
+#qr-container {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 100;
+  background-color: var(--color-light);
+  width: 200px;
+  height: 200px;
+}
+
+#qr-code {
+  width: 190px;
+  height: 190px;
+  margin: 5px;
+  background-color: var(--color-light);
+}

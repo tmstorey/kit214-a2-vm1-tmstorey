@@ -26,6 +26,13 @@ function renderGameroomPage(params, router) {
   header.appendChild(button);
   header.appendChild(h1);
 
+  let inputUrl = `${window.location.href}/input`;
+  let qrCode = node.getElementById("qr-code");
+  qrCode.setAttribute("contents", inputUrl);
+  qrCode.addEventListener("codeRendered", () => {
+    qrCode.animateQRCode("MaterializeIn");
+  });
+
   let players = node.querySelector("#players");
   room.get(serverUrl, gameId, roomId).then((roomObject)=>{
     if (roomObject["players"].length == 0) {

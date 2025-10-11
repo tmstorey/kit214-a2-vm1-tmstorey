@@ -30,7 +30,7 @@ function hex(hex) {
   if (hex.length === 9) {
     var alpha = parseFloat((parseInt(hex.substring(7,9), 16) / 255).toFixed(2));
     rgb.push(alpha);
-  } else {
+  } else { // edit: always have alpha
     rgb.push(1);
   }
 

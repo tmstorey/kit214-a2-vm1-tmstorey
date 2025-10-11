@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Emoji&text=🔅☕🎮&display=swap" rel="stylesheet">
     <link href="/app/styles.css" rel="stylesheet">
     <link rel="icon" href="/app/favicon.ico">
+    <script src="https://unpkg.com/@bitjson/qr-code@1.0.2/dist/qr-code.js"></script>
     <title>KIT214 Games by tmstorey</title>
   </head>
   <body>
@@ -52,9 +53,19 @@
         <app-button class="dark-mode" slot="buttons" icon="moon">Dark mode</app-button>
       </app-header>
       <div class="center">
-        <p id="players"></p>
+        <p id="players">&#x200B;</p>
       </div>
-      <canvas id="canvas"></canvas>
+      <div id="canvas-container">
+        <canvas id="canvas"></canvas>
+        <a href="./input" id="qr-container" target="_blank">
+          <qr-code id="qr-code"
+            contents=""
+            module-color="#444"
+            position-ring-color="#444"
+            position-center-color="#444">
+          </qr-code>
+        </a>
+      </div>
     </template>
     <template id="list-item">
       <link href="/app/styles.css" rel="stylesheet">
