@@ -54,12 +54,13 @@ async function setupInputs(url, roomId, username, frameMs) {
   let inputList = document.querySelector("#input-list");
 
   let pressed = [];
+  let released = [];
   function keyboardListener(e) {
-    if (e.type == "keydown"){
+    if (e.type == "keydown"  && !pressed.includes(e.key)){
       pressed.push(e.key);
     }
-    if (e.type == "keyup"){
-      pressed = pressed.filter((key) => key == e.key);
+    if (e.type == "keyup"  && !released.includes(e.key)){
+      released.push(e.key);
     }
   }
   document.addEventListener("keydown", keyboardListener);
@@ -67,6 +68,9 @@ async function setupInputs(url, roomId, username, frameMs) {
 
   if (frameMs === undefined || frameMs < 16) {
     frameMs = 1000;
+  }
+  if (frameMs < 250) {
+    frameMs = 250;
   }
   let frameTime = 0;
   let lastFrame = 0;
@@ -85,22 +89,27 @@ async function setupInputs(url, roomId, username, frameMs) {
       inputList.innerHTML= "";
       for (const input of inputs) {
         if (input["iconUrl"].startsWith("http://example.com/")) {
-          input["iconUrl"] = input["iconUrl"].replace("http://example.com/", "arrow-").replace("up", "top").replace(".png", "")
+          input["iconUrl"] = input["iconUrl"].replace("http://example.com/", "arrow-").replace("up", "top").replace(".png", "");
         }
         let button = createButton(input["text"], input["iconUrl"], "", "rebeccapurple");
         button.setAttribute("large", "true");
         button.addEventListener('click', () => {
-          gameroom.input(url, roomId, {"name": username, "input": input["text"]});
+          gameroom.input(url, roomId, {"name": username, "input": input["text"]}).catch(()=>{});
         });
         if (input["disabled"]) {
           button.setAttribute("disabled", "true");
         }
         inputList.append(button);
         if (input["key"] && pressed.includes(input["key"])) {
-          gameroom.input(url, roomId, {"name": username, "input": input["text"]});
+          gameroom.input(url, roomId, {"name": username, "input": input["text"]}).catch(()=>{});
+        }
+        if (input["keyup"] && released.includes(input["keyup"])) {
+          gameroom.input(url, roomId, {"name": username, "input": input["text"]}).catch(()=>{});
         }
       }
-      inputs = await gameroom.input(url, roomId, {name: username});
+      pressed = [];
+      released = [];
+      inputs = await gameroom.input(url, roomId, {name: username}).catch(()=>{return inputs});
     }
     requestAnimationFrame(tick);
   }
