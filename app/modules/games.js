@@ -1,10 +1,12 @@
 
 import { game, joke } from "./api.js";
-import { createButton, createBackButton, createDialogButton, createInfoDialog, createEditDialog, createDeleteDialog, createSlotElement, createToast } from "./elements.js";
+import { createButton, createBackButton, createDialogButton,
+  createInfoDialog, createEditDialog, createDeleteDialog,
+  createSlotElement, createToast, errorToast, successToast } from "./elements.js";
 import { serverIdToUrl } from "./servers.js";
 
 
-function createGameItem(gameObject, router) {
+function createGameItem(gameObject, serverUrl, router) {
   let gameItem = document.createElement("list-item");
   let gameTitle = createSlotElement("span", "title", gameObject["title"]);
   let gameMaxPlayers = createSlotElement("span", "subtitle", "Max Players: " + gameObject["maxPlayers"]);
@@ -14,7 +16,19 @@ function createGameItem(gameObject, router) {
   let infoDialog = createInfoDialog(JSON.stringify(gameObject, null, 2), "Game Info");
   document.querySelector("main").append(infoDialog);
 
-  let deleteDialog = createDeleteDialog(`game "${gameObject["title"]}"`, "Delete Game");
+  let deleteDialog = createDeleteDialog(
+    `game "${gameObject["title"]}"`,
+    "Delete Game",
+    (_event)=>{
+      game.delete(serverUrl, gameObject["id"]).then(async (response)=>{
+        response = await response.json();
+        router.go("#");
+        errorToast(response["error"]);
+        successToast(response["message"]);
+      });
+      setTimeout(router.go("#"), 500);
+    }
+  );
   document.querySelector("main").append(deleteDialog);
 
   let editDialog = createEditDialog(
@@ -22,7 +36,16 @@ function createGameItem(gameObject, router) {
       "title": gameObject["title"],
       "maxPlayers": gameObject["maxPlayers"]
     },
-    "Edit Game"
+    "Edit Game",
+    (values, _event)=>{
+      let updatedGame = {...gameObject, ...values};
+      game.put(serverUrl, gameObject["id"], updatedGame).then(async (response)=>{
+        response = await response.json();
+        router.go("#");
+        errorToast(response["error"]);
+        successToast(response["message"]);
+      });
+    }
   );
   document.querySelector("main").append(editDialog);
 
@@ -59,7 +82,15 @@ function renderGamesPage(params, router) {
 
   let addDialog = createEditDialog(
     ["id", "title", "url", "tickRate", "maxPlayers"],
-    "Add Game"
+    "Add Game",
+    (values, _event)=>{
+      game.post(serverUrl, values).then(async (response)=>{
+        response = await response.json();
+        router.go("#");
+        errorToast(response["error"]);
+        successToast(response["message"]);
+      });
+    }
   );
   header.querySelector(".add-game").addEventListener('click', () => addDialog.open());
   
@@ -67,7 +98,7 @@ function renderGamesPage(params, router) {
   let throbber = node.querySelector("app-throbber");
   game.get(serverUrl).then((gameResponse)=>{
     for (const gameObject of gameResponse) {
-      let gameItem = createGameItem(gameObject, router);
+      let gameItem = createGameItem(gameObject, serverUrl, router);
       gamesList.appendChild(gameItem);
     }
     document.querySelector("main").append(addDialog);

@@ -326,7 +326,7 @@ function createEditDialog(editable, heading, callback) {
         let name = input.getAttribute("name");
         values[name] = input.value;
       }
-      callback(event, values);
+      callback(values, event);
     }
     dialog.close();
   });

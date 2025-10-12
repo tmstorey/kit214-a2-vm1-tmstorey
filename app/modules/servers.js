@@ -76,7 +76,10 @@ function renderServerPage(params, router) {
   x_api_key = x_api_key ? x_api_key : "";
   let apiKeyDialog = createEditDialog(
     {"Key": x_api_key},
-    "Set API Key"
+    "Set API Key",
+    (values, _event)=>{
+      localStorage.setItem("x-api-key", values["Key"]);
+    }
   );
   node.querySelector(".api-key").addEventListener('click', () => apiKeyDialog.open());
   setTimeout(()=>document.querySelector("main").append(apiKeyDialog), 100);
