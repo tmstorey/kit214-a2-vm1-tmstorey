@@ -26,7 +26,6 @@ function createGameItem(gameObject, serverUrl, router) {
         errorToast(response["error"]);
         successToast(response["message"]);
       });
-      setTimeout(router.go("#"), 500);
     }
   );
   document.querySelector("main").append(deleteDialog);
