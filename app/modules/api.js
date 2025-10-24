@@ -164,6 +164,11 @@ const gameroom = {
     }
   },
 
+  async inputInstructions(baseUrl, roomId) {
+    let endpoint = `/room/${roomId}/inputInstructions`;
+    return api.getFast(baseUrl, endpoint);
+  },
+
   async tick(baseUrl, roomId, width, height, theme) {
     let endpoint = `/room/${roomId}/tick?width=${width}&height=${height}&theme=${theme}`;
     return api.getFast(baseUrl, endpoint);

@@ -12,7 +12,7 @@ function renderInputPage(params, router) {
 
   let header = node.querySelector("app-header");
   let h1 =  document.createElement("h1");
-  h1.textContent = `Room ${roomId} for `;
+  h1.textContent = `Room ${roomId}`;
   header.appendChild(h1);
 
   let dialog = node.querySelector("app-dialog");
@@ -27,9 +27,10 @@ function renderInputPage(params, router) {
 
   let throbber = node.querySelector("app-throbber");
   game.get(serverUrl, gameId).then(async (gameObject)=>{
-    h1.textContent = `Room ${roomId} for ${gameObject["title"]}`;
-
     dialog.open();
+    let inputInstructions = await gameroom.inputInstructions(gameObject["url"], roomId);
+    h1.textContent = inputInstructions["instructions"];
+
     let username = await usernamePromise;
 
     let leaveRoom = header.querySelector(".leave-room");
