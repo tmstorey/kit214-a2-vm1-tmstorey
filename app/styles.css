@@ -392,7 +392,7 @@ main.dark-mode app-dialog .button {
 canvas {
   width: 100%;
   height: calc(100vh - 8.8rem);
-  background-color: #e0e0e0;
+  background-color: transparent;
   min-width: 400px;
   min-height: 400px;
 }
