@@ -14,6 +14,7 @@ app.use((req, res, next) => {
   next();
 });
 
+//app.use('/app', express.static('app', {"maxAge": 86400000}));
 app.use('/app', express.static('app'));
 
 //app.use('/static', express.static('static'));
