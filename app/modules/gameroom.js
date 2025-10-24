@@ -1,5 +1,6 @@
 
 import { game, gameroom, room } from "./api.js";
+import { isDarkMode } from "./darkmode.js";
 import { createButton, createBackButton } from "./elements.js";
 import { serverIdToUrl } from "./servers.js";
 import { hex } from "./hexcolor.js";
@@ -51,7 +52,8 @@ function renderGameroomPage(params, router) {
 async function setupCanvas(url, roomId, frameMs) {
   await roboto.load();
   const {width, height} = resizeCanvas();
-  let gameState = await gameroom.state(url, roomId, width, height);
+  let theme = isDarkMode() ? "dark": "light";
+  let gameState = await gameroom.state(url, roomId, width, height, theme);
   await loadImages(gameState);
 
   if (frameMs === undefined || frameMs < 16) {
@@ -85,7 +87,8 @@ async function setupCanvas(url, roomId, frameMs) {
       requestAnimationFrame(tick);
       if (rendered) {
         let now = performance.now();
-        gameroom.tick(url, roomId, width, height).then(async (nextState)=>{
+        let theme = isDarkMode() ? "dark": "light";
+        gameroom.tick(url, roomId, width, height, theme).then(async (nextState)=>{
           await loadImages(nextState);
           if (now > lastState) {
             lastState = now;
