@@ -8,7 +8,8 @@ const VM1 = "https://lab-4934dd59-31f9-4709-bc6e-e51054bee8c0.australiaeast.clou
 const VM2 = "https://lab-9fc7177d-1b63-4e84-8a2f-08ef8d705343.australiaeast.cloudapp.azure.com";
 const VM3 = "https://lab-84f4a501-92e2-4f19-b978-8b95cc27a985.australiaeast.cloudapp.azure.com";
 const LINDSAY = "https://utasbot.dev/kit214/";
-const VMS = [LINDSAY, VM1, VM2, VM3];
+const HANG_LI = "https://kit514.ihategfw.com";
+const VMS = [LINDSAY, VM1, VM2, VM3, HANG_LI];
 const VM1_PORTS = [7069];
 const VM2_PORTS = [];
 const VM3_PORTS = [...Array(120).keys()].map(i => i + 7000);
@@ -23,6 +24,9 @@ function serverUrlToId(server_url) {
       if (vm_id == 0) {
         // Lindsay
         vm_id = server_url.substring(2, 3);
+      } else if (vm_id == 4) {
+        // Hang Li
+        port = 1;
       } else {
         // Everyone else
         port = server_url.substring(1, 5);
@@ -37,12 +41,15 @@ function serverIdToUrl(server_id) {
   if (server_id.endsWith("-0")) {
     return LINDSAY + server_id.substring(0, 3);
   }
+  if (server_id.endsWith("-1")) {
+    return HANG_LI;
+  }
   let vm_id = parseInt(server_id.substring(2, 3));
   return VMS[vm_id] + ":" + server_id.substring(4, 8);
 }
 
 function getServerUrls() {
-  let urls = [`${LINDSAY}vm3`];
+  let urls = [`${LINDSAY}vm3`, HANG_LI];
   for (const port of VM1_PORTS) {
     urls.push(`${VM1}:${port}`)
   }
