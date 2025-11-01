@@ -28,8 +28,10 @@ function renderInputPage(params, router) {
   let throbber = node.querySelector("app-throbber");
   game.get(serverUrl, gameId).then(async (gameObject)=>{
     dialog.open();
-    let inputInstructions = await gameroom.inputInstructions(gameObject["url"], roomId);
-    h1.textContent = inputInstructions["instructions"];
+    let inputInstructions = await gameroom.inputInstructions(gameObject["url"], roomId).catch(()=>{});
+    if (inputInstructions) {
+      h1.textContent = inputInstructions["instructions"];
+    }
 
     let username = await usernamePromise;
 
