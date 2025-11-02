@@ -14,10 +14,7 @@ app.use((req, res, next) => {
   next();
 });
 
-//app.use('/app', express.static('app', {"maxAge": 86400000}));
-app.use('/app', express.static('app'));
-
-//app.use('/static', express.static('static'));
+app.use('/app', express.static('app', {"maxAge": 86400000}));
 
 function single_page_app(req, res){
     res.sendFile("app/index.html", { root: path.join(__dirname) });
