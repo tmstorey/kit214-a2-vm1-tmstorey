@@ -41,6 +41,7 @@ Fully featured, including things we weren't meant to implement, yolo.
   * [rand-seed](https://www.npmjs.com/package/rand-seed)
   * [simplex-noise](https://www.npmjs.com/package/simplex-noise)
   * [undici](https://www.npmjs.com/package/undici)
+* [PM2](https://pm2.keymetrics.io/)
 * [AssemblyScript](https://www.assemblyscript.org/)
 * Reference material:
   * Course lectures and tutorials
@@ -52,5 +53,5 @@ Fully featured, including things we weren't meant to implement, yolo.
   * [An Analysis of Minecraft-like Engines](https://0fps.net/2012/01/14/an-analysis-of-minecraft-like-engines/) by 0 FPS
   * [Every Layout](https://every-layout.dev/)
 * Inspiration may also have been drawn from the video game Minecraft, owned by Microsoft Corporation.
-* No Generative AI was used in the making of this assignment (except this one time when the Google AI gave me a correct answer for once).
+* No Generative AI was used in the making of this assignment (except this one time when the Google search AI gave me a correct answer for once).
 * Thanks also to my girlfriend Tabby for her patience.
