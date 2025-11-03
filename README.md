@@ -38,6 +38,7 @@ Fully featured, including things we weren't meant to implement, yolo.
   * [mysql](https://www.npmjs.com/package/mysql)
   * [pluralize](https://www.npmjs.com/package/pluralize)
   * [pure-color](https://github.com/WickyNilliams/pure-color/)
+  * [qr-code](https://github.com/bitjson/qr-code)
   * [rand-seed](https://www.npmjs.com/package/rand-seed)
   * [simplex-noise](https://www.npmjs.com/package/simplex-noise)
   * [undici](https://www.npmjs.com/package/undici)
