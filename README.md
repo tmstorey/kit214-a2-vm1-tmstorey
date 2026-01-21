@@ -2,10 +2,10 @@
 
 Hosts the front-end app.
 
-## VM2
+## [VM2](https://github.com/tmstorey/kit214-a2-vm2-tmstorey)
 Hosts the Game Services.
 
-## VM3
+## [VM3](https://github.com/tmstorey/kit214-a2-vm3-tmstorey)
 Hosts the Room Service.
 
 ## VM1 Configuration
@@ -14,6 +14,10 @@ Hosts the Room Service.
 
 ## App
 Fully featured, including things we weren't meant to implement, yolo. 
+
+# Screenshot
+
+![screenshot of mineblock](https://github.com/tmstorey/kit214-a2-vm1-tmstorey/blob/main/screenshot.jpg)
 
 # References
 * Images of the KPop Demon Hunters are from the hit movie KPop Demon Hunters.
